@@ -4586,7 +4586,7 @@
     {
       "game_id": "game_ca62dd014907c6fdcc7520bd",
       "venue_id": "venue_2bb764588e357170dd6ae69a",
-      "count": 1
+      "count": 2
     },
     {
       "game_id": "game_ca62dd014907c6fdcc7520bd",
@@ -4982,5 +4982,5 @@
       "year": 2025
     }
   ],
-  "generatedAt": "2026-11-21T07:17:01.379Z"
+  "generatedAt": "2026-11-21T19:21:40.061Z"
 }
