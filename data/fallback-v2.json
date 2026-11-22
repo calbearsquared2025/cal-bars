@@ -1622,8 +1622,8 @@
       "game_date": "2026-11-21",
       "kickoff_at": "2026-11-22T00:30:00Z",
       "kickoff_status": "confirmed",
-      "game_status": "upcoming",
-      "updated_at": "2026-11-09T18:05:00Z"
+      "game_status": "completed",
+      "updated_at": "2026-11-22T07:26:26.446Z"
     },
     {
       "game_id": "game_1535f732d3d1061b8e8cf07e",
@@ -4582,21 +4582,6 @@
       "game_id": "game_1535f732d3d1061b8e8cf07e",
       "venue_id": "venue_b6a019c5d7d54307a13a373b",
       "count": 1
-    },
-    {
-      "game_id": "game_ca62dd014907c6fdcc7520bd",
-      "venue_id": "venue_2bb764588e357170dd6ae69a",
-      "count": 2
-    },
-    {
-      "game_id": "game_ca62dd014907c6fdcc7520bd",
-      "venue_id": "venue_88c3a8b4af144f1baa144649",
-      "count": 1
-    },
-    {
-      "game_id": "game_ca62dd014907c6fdcc7520bd",
-      "venue_id": "venue_aa357331ebc3484392ea9f6b",
-      "count": 2
     }
   ],
   "venueHistoryCounts": [
@@ -4658,7 +4643,7 @@
     },
     {
       "venue_id": "venue_2bb764588e357170dd6ae69a",
-      "past_game_count": 2
+      "past_game_count": 3
     },
     {
       "venue_id": "venue_3142ab1861fc367b55bda045",
@@ -4746,7 +4731,7 @@
     },
     {
       "venue_id": "venue_88c3a8b4af144f1baa144649",
-      "past_game_count": 0
+      "past_game_count": 1
     },
     {
       "venue_id": "venue_a8d7b143c0f97e25dfaa68eb",
@@ -4754,7 +4739,7 @@
     },
     {
       "venue_id": "venue_aa357331ebc3484392ea9f6b",
-      "past_game_count": 5
+      "past_game_count": 6
     },
     {
       "venue_id": "venue_ad3029d141474d4282cc49a8",
@@ -4837,7 +4822,7 @@
     {
       "season": 2026,
       "venue_id": "venue_2bb764588e357170dd6ae69a",
-      "count": 3
+      "count": 5
     },
     {
       "season": 2026,
@@ -4891,8 +4876,13 @@
     },
     {
       "season": 2026,
+      "venue_id": "venue_88c3a8b4af144f1baa144649",
+      "count": 1
+    },
+    {
+      "season": 2026,
       "venue_id": "venue_aa357331ebc3484392ea9f6b",
-      "count": 19
+      "count": 21
     },
     {
       "season": 2026,
@@ -4982,5 +4972,5 @@
       "year": 2025
     }
   ],
-  "generatedAt": "2026-11-21T19:21:40.061Z"
+  "generatedAt": "2026-11-22T19:45:21.134Z"
 }
