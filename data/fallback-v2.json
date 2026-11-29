@@ -1635,8 +1635,8 @@
       "game_date": "2026-11-28",
       "kickoff_at": "2026-11-29T00:30:00Z",
       "kickoff_status": "confirmed",
-      "game_status": "upcoming",
-      "updated_at": "2026-11-16T18:56:00Z"
+      "game_status": "completed",
+      "updated_at": "2026-11-29T07:26:26.280Z"
     }
   ],
   "watchParties": [
@@ -4572,18 +4572,7 @@
       "rsvp_enabled": false
     }
   ],
-  "fanCounts": [
-    {
-      "game_id": "game_1535f732d3d1061b8e8cf07e",
-      "venue_id": "venue_aa357331ebc3484392ea9f6b",
-      "count": 3
-    },
-    {
-      "game_id": "game_1535f732d3d1061b8e8cf07e",
-      "venue_id": "venue_b6a019c5d7d54307a13a373b",
-      "count": 1
-    }
-  ],
+  "fanCounts": [],
   "venueHistoryCounts": [
     {
       "venue_id": "venue_05b2ba9b6b3bbb304549705c",
@@ -4739,7 +4728,7 @@
     },
     {
       "venue_id": "venue_aa357331ebc3484392ea9f6b",
-      "past_game_count": 6
+      "past_game_count": 7
     },
     {
       "venue_id": "venue_ad3029d141474d4282cc49a8",
@@ -4751,7 +4740,7 @@
     },
     {
       "venue_id": "venue_b6a019c5d7d54307a13a373b",
-      "past_game_count": 0
+      "past_game_count": 1
     },
     {
       "venue_id": "venue_b8dd2180d6b24e209a164755",
@@ -4882,7 +4871,7 @@
     {
       "season": 2026,
       "venue_id": "venue_aa357331ebc3484392ea9f6b",
-      "count": 21
+      "count": 24
     },
     {
       "season": 2026,
@@ -4893,6 +4882,11 @@
       "season": 2026,
       "venue_id": "venue_af33e035626a357bc52f2e8b",
       "count": 3
+    },
+    {
+      "season": 2026,
+      "venue_id": "venue_b6a019c5d7d54307a13a373b",
+      "count": 1
     },
     {
       "season": 2026,
@@ -4972,5 +4966,5 @@
       "year": 2025
     }
   ],
-  "generatedAt": "2026-11-28T20:11:17.785Z"
+  "generatedAt": "2026-11-29T07:34:58.937Z"
 }
