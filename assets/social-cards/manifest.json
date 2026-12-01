@@ -2,6 +2,11 @@
   "version": 1,
   "renderer_version": 8,
   "default_game_slug": "pittsburgh",
+  "directory": {
+    "title": "Cal Bars",
+    "locations_mapped": 15,
+    "image": "assets/social-cards/directory.png"
+  },
   "games": [
     {
       "game_id": "game_9e8f4860c6a256c0fae6007d",

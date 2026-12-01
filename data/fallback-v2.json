@@ -1,5 +1,6 @@
 {
   "schemaVersion": "2.0",
+  "siteMode": "directory",
   "venues": [
     {
       "venue_id": "venue_2bb764588e357170dd6ae69a",
@@ -4966,5 +4967,5 @@
       "year": 2025
     }
   ],
-  "generatedAt": "2026-11-29T07:34:58.937Z"
+  "generatedAt": "2026-12-01T18:09:39.416Z"
 }
