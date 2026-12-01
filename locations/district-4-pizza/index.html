@@ -78,13 +78,16 @@
       } catch (_) { /* Fail safely if the school timezone is unavailable. */ }
       const requested = new URLSearchParams(location.search).get('game');
       const explicit = requested ? games.find((g) => g.slug === requested) : null;
-      const selected = explicit || (today && (
+      const directory = data.siteMode === 'directory' || (games.length > 0 && !games.some(g => g.status === 'upcoming'));
+      const selected = (explicit && (!directory || explicit.status === 'completed') ? explicit : null) || (!directory && today && (
         games.find((g) => g.status === 'upcoming' && g.date >= today) ||
         games.find((g) => g.status === 'upcoming') || games[games.length - 1]
       ));
       const path = selected?.image || (safe(data.fallbackImage) ? data.fallbackImage : '');
       window.__cgbLoadingCoverImage = path;
       window.__cgbLoadingCoverGameId = selected?.id || '';
+      window.__cgbDirectorySplash = directory && !selected && data.fallbackImage === 'assets/cgb-loading-fallback.svg';
+      window.__cgbSeasonThankYou = window.__cgbDirectorySplash && games.some(g => g.status === 'completed' && g.date.startsWith('2026-')) && !games.some(g => g.status === 'upcoming') && today < '2027-09-01';
       const preload = document.getElementById('cgb-loading-cover-preload');
       if (preload && path) preload.href = path;
     })();
@@ -163,6 +166,29 @@
       max-height: 100%;
       aspect-ratio: 1200 / 630;
       object-fit: contain;
+    }
+
+    #map-fallback .directory-splash-copy { display: none; }
+    #map-fallback.map-fallback--loading .directory-splash-copy:not([hidden]) {
+      display: grid; gap: 10px; width: min(100%, 440px);
+      color: var(--brand-text-on-primary, #fff);
+      font-size: clamp(14px, 2vw, 17px); line-height: 1.45;
+    }
+    #map-fallback.map-fallback--loading[data-directory-splash="true"] { gap: 8px; }
+    #map-fallback.map-fallback--loading[data-directory-splash="true"] .map-fallback__card {
+      width: min(100%, 650px); max-height: 46vh;
+    }
+    .directory-splash-copy strong { color: var(--brand-secondary, #fdb515); font-size: 1.15em; }
+    .directory-splash-copy p { margin: 0; }
+    .directory-splash-copy small { opacity: .78; margin-top: 12px; }
+    body[data-directory-view="true"] .opening-stat__item--party,
+    body[data-directory-view="true"] .map-legend__item:has(.map-legend__marker--watch-party),
+    body[data-directory-view="true"] .map-legend__item:has(.map-legend__marker--fan-added),
+    body[data-site-mode="directory"] #add-watch-party-button,
+    body[data-site-mode="directory"] #external-venue-plan-watch-party,
+    body[data-site-mode="directory"] #external-venue-add-only,
+    body[data-site-mode="directory"] .intent-button {
+      display: none !important;
     }
 
     @supports not (height: 100dvh) {
@@ -267,9 +293,23 @@
             decoding="async"
             fetchpriority="high"
           >
+          <div id="directory-splash-copy" class="directory-splash-copy" hidden>
+            <strong>Find your Cal crowd.</strong>
+            <p id="directory-season-thanks" hidden>Thanks for a great 2026 football season!</p>
+            <p id="directory-season-next">Discover Cal Bars and connect with fellow Bears year-round.</p>
+            <small role="status">Loading the latest Cal Bar listings…</small>
+          </div>
           <script id="cgb-loading-cover-apply">
             const cgbCover = document.getElementById("map-fallback-card");
             if (cgbCover && window.__cgbLoadingCoverImage) cgbCover.src = window.__cgbLoadingCoverImage;
+            if (window.__cgbDirectorySplash) {
+              document.getElementById('map-fallback').dataset.directorySplash = 'true';
+              document.getElementById('directory-splash-copy').hidden = false;
+              if (window.__cgbSeasonThankYou) {
+                document.getElementById('directory-season-thanks').hidden = false;
+                document.getElementById('directory-season-next').textContent = 'Until kickoff in 2027, discover Cal Bars and connect with fellow Bears year-round.';
+              }
+            }
           </script>
         </div>
       </div>

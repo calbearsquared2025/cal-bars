@@ -435,6 +435,7 @@ function beginContribution(intent, {
   venueId: requestedVenueId = ''
 } = {}) {
   const state = appState();
+  if (intent === CONTRIBUTION_INTENTS.watchParty && state?.snapshot?.siteMode === 'directory') return false;
   const venue = requestedVenueId
     ? state?.snapshot?.venues?.find((item) => item.venue_id === requestedVenueId) || null
     : selectedVenue(state);

@@ -346,6 +346,60 @@ const gameController = setupAdminGames({
   notify: (message, state = 'normal') => gameToast(message, state)
 });
 
+// Site mode reuses the existing authenticated Games transport.
+const siteModeForm = document.querySelector('#admin-site-mode-form');
+const siteModeSelect = document.querySelector('#admin-site-mode');
+const siteModeSave = document.querySelector('#admin-site-mode-save');
+const siteModeStatus = document.querySelector('#admin-site-mode-status');
+let siteModeState = null;
+let siteModeBusy = false;
+
+function showSiteMode(response) {
+  const modes = ['directory', 'football'];
+  if (!modes.includes(response.configuredMode) || !modes.includes(response.effectiveMode) ||
+      !(response.nextFootballSeason === null || Number.isInteger(response.nextFootballSeason))) {
+    throw new Error('admin_invalid_response');
+  }
+  siteModeState = response;
+  siteModeSelect.value = response.effectiveMode;
+  siteModeSelect.querySelector('[value="football"]').disabled = response.nextFootballSeason === null;
+  const label = response.effectiveMode === 'football'
+    ? `Football Season (${response.footballSeason})` : 'Cal Bar Directory';
+  siteModeStatus.textContent = `Effective mode: ${label}.` +
+    (response.configuredMode === 'football' && response.effectiveMode === 'directory'
+      ? ' The configured football season has ended.' : '');
+}
+
+async function updateSiteMode(save = false) {
+  if (!siteModeForm || siteModeBusy) return;
+  siteModeBusy = true;
+  siteModeSelect.disabled = true;
+  siteModeSave.disabled = true;
+  const requestedMode = siteModeSelect.value;
+  try {
+    const response = await authenticatedGamePost(save ? {
+      action: 'saveAdminSiteMode',
+      mode: requestedMode,
+      footballSeason: requestedMode === 'football' ? siteModeState?.nextFootballSeason : null
+    } : { action: 'adminSiteMode' });
+    showSiteMode(response);
+    if (save) gameToast('Site mode saved. Public data may take up to five minutes to refresh.');
+  } catch (_) {
+    siteModeState = null;
+    siteModeStatus.textContent = 'Could not read or save the site mode. Refresh Games to retry.';
+  } finally {
+    siteModeBusy = false;
+    siteModeSelect.disabled = !siteModeState;
+    siteModeSave.disabled = !siteModeState;
+  }
+}
+
+siteModeForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (siteModeState) updateSiteMode(true);
+});
+document.querySelector('#admin-games-refresh')?.addEventListener('click', () => updateSiteMode());
 document.querySelector('[data-view="games"]')?.addEventListener('click', () => {
   gameController.activate();
+  updateSiteMode();
 });

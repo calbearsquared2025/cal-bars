@@ -220,9 +220,33 @@ export function findExactVenueMatch(venues, query) {
   return (venues || []).find((venue) => normalizeSearchText(venue?.name) === normalizedQuery) || null;
 }
 
+// Missing mode is tolerated during the coordinated backend rollout.
+export function siteMode(snapshot) {
+  if (snapshot?.siteMode === 'directory') return 'directory';
+  if (snapshot?.siteMode === 'football' || snapshot?.games?.some(game => game.game_status === 'upcoming')) return 'football';
+  return snapshot?.games?.length ? 'directory' : 'football';
+}
+
+export function isDirectoryView(snapshot, gameId) {
+  return siteMode(snapshot) === 'directory' && !gameId;
+}
+
+export function directoryVenues(snapshot) {
+  return (snapshot?.venues || []).filter(venue => venue.venue_type === 'cal_bar');
+}
+
+export function resolveSiteGame(snapshot, requestedGame, now = new Date()) {
+  const games = snapshot?.games || [];
+  const requested = resolveGameRouteParam(games, requestedGame);
+  if (siteMode(snapshot) === 'directory') {
+    return requested?.game_status === 'completed' ? requested : null;
+  }
+  return requested || selectDefaultGame(games, now) || null;
+}
+
 export function rankVenues(snapshot, gameId, origin = null, query = '') {
   const normalizedQuery = normalizeSearchText(query);
-  return (snapshot?.venues || [])
+  return (isDirectoryView(snapshot, gameId) ? directoryVenues(snapshot) : (snapshot?.venues || []))
     .filter((venue) => {
       if (!normalizedQuery) return true;
       return [venue.name, venue.city, venue.region, venue.postal_code, venue.address_line_1]
@@ -413,5 +437,6 @@ export function validateSnapshotShape(snapshot) {
   if (!snapshot || typeof snapshot !== 'object') return false;
   const arraysPresent = ['venues', 'games', 'watchParties', 'fanCounts', 'venueHistoryCounts']
     .every((key) => Array.isArray(snapshot[key]));
-  return arraysPresent && snapshot.venues.every(hasValidVenueCoordinates);
+  const modeValid = snapshot.siteMode === undefined || ['directory', 'football'].includes(snapshot.siteMode);
+  return arraysPresent && modeValid && snapshot.venues.every(hasValidVenueCoordinates);
 }

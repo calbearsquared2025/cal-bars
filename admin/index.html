@@ -171,6 +171,18 @@
             </div>
           </div>
 
+          <form id="admin-site-mode-form" class="venue-editor-shell">
+            <h2>Site mode</h2>
+            <p id="admin-site-mode-status" class="view-copy" role="status">Open Games to load the site mode.</p>
+            <label for="admin-site-mode">Default public experience</label>
+            <select id="admin-site-mode" disabled>
+              <option value="directory">Cal Bar Directory</option>
+              <option value="football">Football Season</option>
+            </select>
+            <button id="admin-site-mode-save" type="submit" disabled>Save site mode</button>
+            <p class="view-copy">Football mode applies to one season and returns to directory mode when no upcoming games remain. Public interface support is introduced in the next release.</p>
+          </form>
+
           <div class="venue-workspace admin-games-workspace">
             <aside id="admin-games-list" class="venue-list" aria-label="Games"></aside>
             <section class="venue-editor-shell">

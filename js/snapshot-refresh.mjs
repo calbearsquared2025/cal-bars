@@ -6,6 +6,8 @@ import {
 } from './app-state.mjs';
 import {
   gameRouteParam,
+  isDirectoryView,
+  siteMode,
   selectDefaultGame,
   TRAY_GUIDANCE_COPY,
   validateSnapshotShape
@@ -23,6 +25,7 @@ export const STARTUP_ROLLOVER_GUARD_MS = 5 * 60 * 60 * 1000;
 const LAST_GOOD_KEY = ACTIVE_INSTANCE_CONFIG.storage.lastGoodSnapshot;
 const REFRESH_TIMEOUT_MS = 10000;
 const PUBLIC_SNAPSHOT_KEYS = [
+  'siteMode',
   'venues',
   'games',
   'watchParties',
@@ -103,6 +106,7 @@ export function shouldUseSavedSnapshotAtStartup({
       game?.game_id === requestedGame || gameRouteParam(game) === requestedSlug);
   }
 
+  if (snapshot.siteMode === 'directory') return !loadingCoverGameId;
   const defaultGame = selectDefaultGame(snapshot.games, now);
   if (!defaultGame || defaultGame.game_status !== 'upcoming') return false;
   // Compare canonical game identity, never the fingerprinted artwork filename.
@@ -221,6 +225,7 @@ export function shouldUseStaticSnapshotAtStartup({
       game?.game_id === requestedGame || gameRouteParam(game) === requestedSlug);
   }
 
+  if (snapshot.siteMode === 'directory') return true;
   const defaultGame = selectDefaultGame(snapshot.games, now);
   if (!defaultGame || defaultGame.game_status !== 'upcoming') return false;
 
@@ -290,6 +295,7 @@ export function publicSnapshotChanges(left, right) {
   return {
     changed: !publicSnapshotsEqual(left, right),
     changedVenueIds: [...changedVenueIds],
+    modeChanged: siteMode(left) !== siteMode(right),
     gamesChanged: JSON.stringify(left?.games || []) !== JSON.stringify(right?.games || [])
   };
 }
@@ -329,7 +335,8 @@ function applyDataAvailabilityCopy(refreshFailed = false) {
   });
 
   const traySummary = document.querySelector('#tray-summary-copy');
-  if (traySummary) traySummary.textContent = copy.trayCopy;
+  if (traySummary) traySummary.textContent = isDirectoryView(snapshot, state.gameId) && !copy.unavailable
+    ? `Discover ${ACTIVE_INSTANCE_CONFIG.terminology.designatedVenuePlural} year-round.` : copy.trayCopy;
 
   if (!copy.unavailable) return;
 

@@ -48,7 +48,8 @@ function renderStat(element, label, detail) {
 
 function updateStatistics() {
   renderStat(document.querySelector('#watch-party-stat'), 'Watch parties', 'for this game');
-  renderStat(document.querySelector('#location-stat'), 'Locations', 'on the map');
+  const directory = document.body.dataset.directoryView === 'true';
+  renderStat(document.querySelector('#location-stat'), directory ? ACTIVE_INSTANCE_CONFIG.terminology.designatedVenuePlural : 'Locations', 'on the map');
 }
 
 export function shouldHideOpeningStat({ mobile = false, trayState = 'peek' } = {}) {

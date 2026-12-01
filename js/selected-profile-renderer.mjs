@@ -2,6 +2,8 @@ import {
   bearCountCopy,
   compactVenueLocation,
   getFanCount,
+  isDirectoryView,
+  siteMode,
   venueBadgeDescriptors
 } from './core.mjs';
 import { createIcon } from './icons.mjs';
@@ -39,7 +41,7 @@ export function selectedAttendanceViewModel({ state, game, venue } = {}) {
     currentCopy
   });
 
-  if (game?.game_status === 'completed') {
+  if (game?.game_status === 'completed' || isDirectoryView(state?.snapshot, state?.gameId)) {
     return {
       kind: 'completed',
       number,
@@ -215,7 +217,7 @@ function createSelectedActionRow({ state, venue, hasWatchParty, onShare, documen
   const row = documentObject.createElement('div');
   row.className = 'action-row';
   row.dataset.venueId = venue.venue_id;
-  row.append(createIntentButton(state, venue, documentObject));
+  if (!isDirectoryView(state.snapshot, state.gameId)) row.append(createIntentButton(state, venue, documentObject));
 
   const share = documentObject.createElement('button');
   share.type = 'button';
@@ -250,6 +252,7 @@ export function createSelectedVenueCard({
 }) {
   const parties = getWatchPartiesForVenueGame(state.snapshot, state.gameId, venue.venue_id);
   const attendance = createAttendance(state, game, venue, documentObject, { hero: mobile });
+  const directory = isDirectoryView(state.snapshot, state.gameId);
   const card = documentObject.createElement('article');
   card.className = 'selected-card';
   card.dataset.venueId = venue.venue_id;
@@ -287,8 +290,8 @@ export function createSelectedVenueCard({
   }
   heading.append(location);
 
-  if (mobile) {
-    if (game?.game_status === 'completed') {
+  if (mobile && (!directory || attendance.count.textContent.trim())) {
+    if (game?.game_status === 'completed' || directory) {
       heading.append(attendance.count);
     } else {
       // The existing account-attendance wrapper also houses CGB season activity.
@@ -319,7 +322,7 @@ export function createSelectedVenueCard({
       detail: false,
       documentObject
     })));
-  } else {
+  } else if (siteMode(state.snapshot) !== 'directory') {
     contentTarget.append(createPlanWatchPartyAction(documentObject, onPlanWatchParty));
   }
 
@@ -331,7 +334,7 @@ export function createSelectedVenueCard({
     documentObject
   }));
 
-  if (!mobile) {
+  if (!mobile && (!directory || attendance.count.textContent.trim())) {
     header.append(attendance.count);
     if (attendance.history) header.append(attendance.history);
   }

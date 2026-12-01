@@ -139,7 +139,7 @@ function ensurePlanButton({ app, documentObject = document, windowObject = windo
     const state = app?.getState?.();
     const external = windowObject.CGBExternalVenueSearch?.getState?.();
     const selected = external?.retry || external?.selected;
-    if (!selected || external?.pending) return;
+    if (!selected || external?.pending || state?.snapshot?.siteMode === 'directory') return;
 
     const handoff = await requestWatchPartyAttendance({
       documentObject,

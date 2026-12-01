@@ -20,6 +20,10 @@ import {
   rankNearbyVenues,
   rankVenues,
   resolveGameRouteParam,
+  resolveSiteGame,
+  siteMode,
+  isDirectoryView,
+  directoryVenues,
   resolveVenueRouteParam,
   selectDefaultGame,
   shareOrCopy,
@@ -294,9 +298,10 @@ function rememberNearbyOrigin(origin = state.origin) {
 function initializeRoute() {
   const params = new URLSearchParams(location.search);
   const requestedGame = params.get('game');
-  const requestedGameRecord = resolveGameRouteParam(state.snapshot.games, requestedGame);
-  const defaultGame = selectDefaultGame(state.snapshot.games);
-  state.gameId = requestedGameRecord?.game_id || defaultGame?.game_id || state.snapshot.games[0]?.game_id || null;
+  const requested = resolveGameRouteParam(state.snapshot.games, requestedGame);
+  const game = resolveSiteGame(state.snapshot, requestedGame);
+  const requestedGameRecord = requested?.game_id === game?.game_id ? requested : null;
+  state.gameId = game?.game_id || null;
 
   const requestedVenue = venueRouteParam(location.pathname, location.search);
   const venue = resolveVenueRouteParam(state.snapshot.venues, requestedVenue);
@@ -338,28 +343,43 @@ function updateRouteForGame() {
 
 function renderHeaderAndStats() {
   const game = selectedGame();
+  const directory = isDirectoryView(state.snapshot, state.gameId);
+  const directorySeason = siteMode(state.snapshot) === 'directory';
+  document.body.dataset.siteMode = directorySeason ? 'directory' : 'football';
+  document.body.dataset.directoryView = String(directory);
+  if (dom.partyStat.closest('.opening-stat__item')) dom.partyStat.closest('.opening-stat__item').hidden = directory;
+  document.querySelectorAll('.map-legend__item').forEach(item => {
+    item.hidden = directory && !item.querySelector('.map-legend__marker--cal-bar');
+  });
   const eventTitle = gameEventTitle(game);
   if (dom.headerGameTitle) {
     dom.headerGameTitle.textContent = eventTitle;
     dom.headerGameTitle.hidden = !eventTitle;
   }
-  dom.headerGameLabel.textContent = gameTitle(game);
-  dom.headerKickoff.textContent = formatKickoff(game);
+  dom.headerGameLabel.textContent = directory ? `${ACTIVE_INSTANCE_CONFIG.identity.schoolShortName} Football Season History` : gameTitle(game);
+  dom.headerKickoff.textContent = directory ? '' : formatKickoff(game);
+  dom.headerKickoff.hidden = directory;
   const partyCount = getWatchPartiesForGame(state.snapshot, state.gameId).length;
   dom.partyStat.textContent = `${partyCount} watch ${partyCount === 1 ? 'party' : 'parties'} for this game`;
-  dom.locationStat.textContent = `${state.snapshot.venues.length} locations mapped`;
+  dom.locationStat.textContent = directory
+    ? `${directoryVenues(state.snapshot).length} ${ACTIVE_INSTANCE_CONFIG.terminology.designatedVenuePlural} mapped`
+    : `${state.snapshot.venues.length} locations mapped`;
 }
 
 function selectGame(gameId) {
   invalidateAreaSearch();
   state.gameId = gameId;
+  if (!gameId && siteMode(state.snapshot) === 'directory') {
+    state.detailMode = false;
+    state.selectedVenueId = null;
+  }
   state.listQuery = '';
   state.origin = null;
   dom.searchInput.value = '';
   if (state.detailMode) {
     state.selectedVenueId = selectedVenue()?.venue_id || state.selectedVenueId;
   } else {
-    state.selectedVenueId = activeFanIntentVenueId(gameId);
+    state.selectedVenueId = gameId && siteMode(state.snapshot) !== 'directory' ? activeFanIntentVenueId(gameId) : null;
     setTrayState(state.selectedVenueId ? 'selected' : 'peek');
   }
   updateRouteForGame();
@@ -369,8 +389,21 @@ function selectGame(gameId) {
 
 function renderGameDialog() {
   dom.gameList.replaceChildren();
-  const currentGameId = selectDefaultGame(state.snapshot.games)?.game_id;
-  const games = [...state.snapshot.games].sort((a, b) =>
+  const directory = siteMode(state.snapshot) === 'directory';
+  const currentGameId = directory ? null : selectDefaultGame(state.snapshot.games)?.game_id;
+  if (directory) {
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'game-option';
+    back.textContent = `Back to ${ACTIVE_INSTANCE_CONFIG.terminology.designatedVenuePlural}`;
+    back.dataset.selected = String(!state.gameId);
+    back.addEventListener('click', () => {
+      selectGame(null);
+      dom.gameDialog.close();
+    });
+    dom.gameList.append(back);
+  }
+  const games = [...state.snapshot.games].filter(game => !directory || game.game_status === 'completed').sort((a, b) =>
     Number(a.season) - Number(b.season) || Number(a.schedule_order) - Number(b.schedule_order));
   games.forEach((game) => {
     const button = document.createElement('button');
@@ -857,7 +890,8 @@ function createDetailActionRow(venue) {
   share.className = 'secondary-button detail-share';
   share.textContent = 'Share';
   share.addEventListener('click', () => shareVenue(venue));
-  row.append(intent, share);
+  if (!isDirectoryView(state.snapshot, state.gameId)) row.append(intent);
+  row.append(share);
   return row;
 }
 
@@ -945,6 +979,10 @@ function buildVenueSharePayload(venue) {
   const game = selectedGame();
   const url = buildVenueShareUrl(venue, game);
   const party = getWatchParty(state.snapshot, state.gameId, venue.venue_id);
+  if (siteMode(state.snapshot) === 'directory') return {
+    title: `${venue.name} · ${ACTIVE_INSTANCE_CONFIG.identity.productName}`,
+    text: `Find ${venue.name} on ${ACTIVE_INSTANCE_CONFIG.identity.productName}: ${url}`
+  };
   return {
     title: `${party ? 'Watch Party at ' : ''}${venue.name} · Cal Golden Bars`,
     text: buildVenueShareMessage({
@@ -1027,6 +1065,7 @@ function locationCardSignature({ venue, party, fanCount, distance }) {
     venue,
     party: party || null,
     fanCount,
+    directory: isDirectoryView(state.snapshot, state.gameId),
     distance: Number.isFinite(distance) ? Number(distance.toFixed(2)) : null
   });
 }
@@ -1057,7 +1096,7 @@ function createLocationCard({ venue, party, fanCount, distance }, signature) {
     seasonCount: getVenueSeasonCount(state.snapshot, game?.season, venue.venue_id),
     mobile: isMobileLayout()
   });
-  top.append(count);
+  if (!isDirectoryView(state.snapshot, state.gameId)) top.append(count);
   button.append(top);
   if (party) {
     const host = document.createElement('span');
@@ -1243,7 +1282,7 @@ function renderVenueProfile() {
     historical.append(document.createTextNode(line));
   });
   activity.append(historical);
-  dom.venueDetail.append(activity);
+  if (activityPresentation.primary || activityPresentation.secondary.length) dom.venueDetail.append(activity);
 
   dom.venueDetail.append(createDetailContribution());
   dom.venueDetail.append(createDetailActionRow(venue));
@@ -1262,9 +1301,20 @@ function renderSnapshotRefresh({
   changedVenueIds = [],
   gamesChanged = false,
   selectionChanged = false,
-  directEntryChanged = false
+  directEntryChanged = false,
+  modeChanged = false
 } = {}) {
   if (!state.snapshot) return;
+  if (modeChanged || (siteMode(state.snapshot) === 'directory' && selectedGame()?.game_status !== 'completed' && state.gameId)) {
+    const requested = new URLSearchParams(location.search).get('game');
+    state.gameId = resolveSiteGame(state.snapshot, requested)?.game_id || null;
+    if (!state.detailMode && isDirectoryView(state.snapshot, state.gameId) && selectedVenue()?.venue_type !== 'cal_bar') {
+      state.selectedVenueId = null;
+      setTrayState('peek');
+    }
+    renderAll();
+    return;
+  }
   const affected = new Set(changedVenueIds);
   const selectedAffected = Boolean(state.selectedVenueId) &&
     affected.has(state.selectedVenueId);
@@ -1480,7 +1530,7 @@ async function geocode(query, signal) {
 function queryMatchesMappedLocationField(query) {
   const normalizedQuery = normalizeSearchText(query);
   if (!normalizedQuery) return false;
-  return state.snapshot.venues.some((venue) =>
+  return (isDirectoryView(state.snapshot, state.gameId) ? directoryVenues(state.snapshot) : state.snapshot.venues).some((venue) =>
     [venue.city, venue.region, venue.postal_code, venue.address_line_1]
       .some((value) => normalizeSearchText(value).includes(normalizedQuery))
   );
@@ -1588,6 +1638,7 @@ function renderSuggestions() {
     if (mobileSearchSurface) return;
     state.listQuery = '';
     renderLocationList();
+    renderMarkers();
     emitRendered();
     return;
   }

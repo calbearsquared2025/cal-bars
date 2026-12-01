@@ -74,7 +74,7 @@ export function resolveWatchPartyFormContext({
   selectedVenueId,
   detailMode
 } = {}) {
-  if (!detailMode || !snapshot || !Array.isArray(snapshot.venues) || !Array.isArray(snapshot.games)) {
+  if (!detailMode || !snapshot || snapshot.siteMode === 'directory' || !Array.isArray(snapshot.venues) || !Array.isArray(snapshot.games)) {
     return null;
   }
 

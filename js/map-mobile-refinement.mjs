@@ -261,7 +261,7 @@ function clearSelectedVenueRoute(state = appState()) {
 }
 
 function rankedVenue(state, venueId) {
-  if (!state?.snapshot || !state.gameId || !venueId) return null;
+  if (!state?.snapshot || !venueId) return null;
   return rankVenues(state.snapshot, state.gameId, state.origin)
     .find(({ venue }) => venue.venue_id === venueId) || null;
 }
@@ -269,7 +269,7 @@ function rankedVenue(state, venueId) {
 function nearbyVenuesForSelected(state, venue) {
   const latitude = Number(venue?.latitude);
   const longitude = Number(venue?.longitude);
-  if (!state?.snapshot || !state.gameId || ![latitude, longitude].every(Number.isFinite)) return [];
+  if (!state?.snapshot || ![latitude, longitude].every(Number.isFinite)) return [];
   return rankVenues(state.snapshot, state.gameId, { lat: latitude, lon: longitude })
     .filter(({ venue: candidate, distance }) =>
       candidate.venue_id !== venue.venue_id &&
@@ -296,7 +296,7 @@ function selectedTrayCameraMetrics() {
 }
 
 function nearestNearbyVenue(state) {
-  if (!state?.snapshot || !state.gameId || !state.origin) return null;
+  if (!state?.snapshot || !state.origin) return null;
   return rankVenues(state.snapshot, state.gameId, state.origin).reduce((nearest, candidate) => {
     const distance = Number(candidate.distance);
     if (!Number.isFinite(distance) || distance > NEARBY_RADIUS_MILES) return nearest;
@@ -386,7 +386,7 @@ function updatePreviewIntent() {
     title.textContent = usingLocation ? 'No nearby locations' : 'Find your Cal crowd';
     copy.textContent = usingLocation
       ? `No mapped locations within ${NEARBY_RADIUS_MILES} miles.`
-      : TRAY_GUIDANCE_COPY;
+      : document.body.dataset.directoryView === 'true' ? 'Discover Cal Bars year-round.' : TRAY_GUIDANCE_COPY;
     count.replaceChildren();
     marker.dataset.kind = 'fan-added';
     button.dataset.previewMode = usingLocation ? 'nearby-empty' : 'guidance';

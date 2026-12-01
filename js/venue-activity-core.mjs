@@ -1,4 +1,5 @@
 import { ACTIVE_INSTANCE_CONFIG } from './instance-config.mjs';
+import { siteMode } from './core.mjs';
 
 function normalizedCount(value) {
   const count = Math.trunc(Number(value) || 0);
@@ -43,6 +44,11 @@ export function legacyActivitySeason() {
 }
 
 export function venueActivityPresentation({ snapshot, game, venue, currentCopy = '' } = {}) {
+  if (!game && siteMode(snapshot) === 'directory') {
+    const season = Math.max(0, ...(snapshot?.games || []).filter(item => item.game_status === 'completed').map(item => Number(item.season) || 0));
+    const copy = seasonActivityCopy(getVenueSeasonCount(snapshot, season, venue?.venue_id));
+    return { primary: copy.replace('this season', `in the ${season} football season`), secondary: [] };
+  }
   const season = normalizedSeason(game?.season);
   const seasonCount = getVenueSeasonCount(snapshot, season, venue?.venue_id);
   const seasonCopy = seasonActivityCopy(seasonCount);

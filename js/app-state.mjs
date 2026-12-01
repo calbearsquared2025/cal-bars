@@ -1,4 +1,5 @@
 const PUBLIC_SNAPSHOT_KEYS = [
+  'siteMode',
   'venues',
   'games',
   'watchParties',
