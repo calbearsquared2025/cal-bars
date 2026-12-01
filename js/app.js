@@ -348,9 +348,8 @@ function renderHeaderAndStats() {
   document.body.dataset.siteMode = directorySeason ? 'directory' : 'football';
   document.body.dataset.directoryView = String(directory);
   if (dom.partyStat.closest('.opening-stat__item')) dom.partyStat.closest('.opening-stat__item').hidden = directory;
-  document.querySelectorAll('.map-legend__item').forEach(item => {
-    item.hidden = directory && !item.querySelector('.map-legend__marker--cal-bar');
-  });
+  const legend = document.querySelector('.map-legend');
+  if (legend) legend.hidden = directory;
   const eventTitle = gameEventTitle(game);
   if (dom.headerGameTitle) {
     dom.headerGameTitle.textContent = eventTitle;

@@ -217,6 +217,29 @@
   text-align: center;
 }
 
+/* A directory has one statistic and one marker type, not a two-row legend. */
+body[data-directory-view="true"] .opening-stat {
+  width: max-content;
+  max-width: calc(100% - 24px);
+  height: 44px;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  margin-inline: auto;
+  justify-self: center;
+  border-radius: 999px;
+}
+
+body[data-directory-view="true"] .opening-stat__item--locations {
+  padding: 6px 20px;
+}
+
+body[data-directory-view="true"] .opening-stat strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 .opening-stat__item + .opening-stat__item {
   border-left: 1px solid var(--cgb-neutral-200);
 }
