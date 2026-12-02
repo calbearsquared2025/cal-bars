@@ -4737,7 +4737,7 @@
     },
     {
       "venue_id": "venue_af33e035626a357bc52f2e8b",
-      "past_game_count": 2
+      "past_game_count": 1
     },
     {
       "venue_id": "venue_b6a019c5d7d54307a13a373b",
@@ -4872,7 +4872,7 @@
     {
       "season": 2026,
       "venue_id": "venue_aa357331ebc3484392ea9f6b",
-      "count": 24
+      "count": 25
     },
     {
       "season": 2026,
@@ -4882,7 +4882,7 @@
     {
       "season": 2026,
       "venue_id": "venue_af33e035626a357bc52f2e8b",
-      "count": 3
+      "count": 2
     },
     {
       "season": 2026,
@@ -4967,5 +4967,5 @@
       "year": 2025
     }
   ],
-  "generatedAt": "2026-12-01T18:09:39.416Z"
+  "generatedAt": "2026-12-02T10:56:38.112Z"
 }
