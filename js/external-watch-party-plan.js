@@ -13,6 +13,7 @@ import {
   requestWatchPartyAttendance
 } from './watch-party-attendance-handoff.mjs';
 import { readRuntimeConfig } from './config.mjs';
+import { siteMode } from './core.mjs';
 
 const BUTTON_ID = 'external-venue-plan-watch-party';
 const ADD_ONLY_BUTTON_ID = 'external-venue-add-only';
@@ -139,7 +140,7 @@ function ensurePlanButton({ app, documentObject = document, windowObject = windo
     const state = app?.getState?.();
     const external = windowObject.CGBExternalVenueSearch?.getState?.();
     const selected = external?.retry || external?.selected;
-    if (!selected || external?.pending || state?.snapshot?.siteMode === 'directory') return;
+    if (!selected || external?.pending || siteMode(state?.snapshot) === 'directory') return;
 
     const handoff = await requestWatchPartyAttendance({
       documentObject,
@@ -196,7 +197,7 @@ function ensureAddOnlyButton({ app, documentObject = document, windowObject = wi
   button.addEventListener('click', async () => {
     const external = windowObject.CGBExternalVenueSearch?.getState?.();
     const selected = external?.retry || external?.selected;
-    if (!selected || external?.pending) return;
+    if (!selected || external?.pending || siteMode(app?.getState?.()?.snapshot) === 'directory') return;
 
     button.disabled = true;
     button.textContent = 'Adding location…';

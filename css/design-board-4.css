@@ -103,6 +103,14 @@ body[data-view="detail"] #app {
   color: var(--cgb-navy-950);
 }
 
+.game-option--back {
+  min-height: 44px;
+  justify-content: flex-start;
+  color: var(--cgb-navy-950);
+  font-weight: 650;
+}
+
+
 .external-venue-shell {
   background: var(--cgb-white);
 }

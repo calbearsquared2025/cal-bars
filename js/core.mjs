@@ -231,6 +231,28 @@ export function isDirectoryView(snapshot, gameId) {
   return siteMode(snapshot) === 'directory' && !gameId;
 }
 
+export function directoryContributionCopy(instance = ACTIVE_INSTANCE_CONFIG) {
+  const bar = instance.terminology.designatedVenueSingular;
+  return {
+    heading: `Suggest a ${bar}`,
+    intro: `Know a bar with an established ${instance.identity.schoolShortName} community? Suggest it for inclusion in the ${bar} directory. To contribute details or report a problem, select an existing ${bar} on the map or in Locations.`,
+    search: `Search for a ${bar} that isn’t listed yet.`
+  };
+}
+
+export function archiveSeason(snapshot) {
+  const seasons = (snapshot?.games || [])
+    .filter(game => game.game_status === 'completed')
+    .map(game => Number(game.season))
+    .filter(season => Number.isInteger(season) && season >= 2000 && season <= 2100);
+  return seasons.length ? Math.max(...seasons) : null;
+}
+
+export function archiveSeasonTitle(snapshot, instance = ACTIVE_INSTANCE_CONFIG) {
+  const season = archiveSeason(snapshot);
+  return `${season ? season + ' ' : ''}${instance.identity.schoolShortName} Football Season`;
+}
+
 export function directoryVenues(snapshot) {
   return (snapshot?.venues || []).filter(venue => venue.venue_type === 'cal_bar');
 }

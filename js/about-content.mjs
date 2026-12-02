@@ -52,8 +52,7 @@ export function renderAboutContentHtml(
   const paragraphs = [
     `<p${introClass}><strong>${escapeHtml(about.intro)}</strong></p>`,
     `<p>Find <strong>${escapeHtml(designatedVenuePlural)}</strong> — ${escapeHtml(about.communityDescription)}</p>`,
-    `<p>Planning to watch at your local bar? Mark <strong>“I’ll be here”</strong> so other ${escapeHtml(fanPlural)} know where to find you.</p>`,
-    '<p>Organizing a gathering for a specific game? <strong>Add a Watch Party</strong> so fans nearby can join you.</p>',
+    `<p>During football season, the map expands to include <strong>${escapeHtml(instance.terminology.watchPartyPlural)}</strong> and <strong>${escapeHtml(instance.terminology.communityLocationPlural)}</strong> for each game. Fans can mark <strong>“I’ll be here”</strong> to share where they're watching or <strong>Add a Watch Party</strong> to invite fellow ${escapeHtml(fanPlural)}.</p>`,
     `<p>${contactLine}</p>`,
     `<p>${escapeHtml(about.ownerLine)}</p>`
   ];

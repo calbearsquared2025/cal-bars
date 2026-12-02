@@ -1,4 +1,7 @@
 import { appState } from './app-state.mjs';
+import { siteMode } from './core.mjs';
+import { buildCalBarNominationPrefillUrl, normalizeCalBarNominationConfig } from './cal-bar-nomination-core.mjs';
+import { ACTIVE_INSTANCE_CONFIG } from './instance-config.mjs';
 import {
   externalCreationFailureCopy,
   upsertCanonicalVenue
@@ -63,7 +66,7 @@ async function postAddExternalVenue(selected, documentObject, windowObject) {
     headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
     body: JSON.stringify({
       action: 'addExternalVenue',
-      gameId: selected.gameId,
+      ...(selected.gameId ? { gameId: selected.gameId } : {}), // Compatibility with earlier deployments; the current endpoint ignores it.
       externalPlace: externalPlacePayload(selected)
     })
   });
@@ -84,8 +87,15 @@ export async function createExternalVenueWithoutAttendance({
 } = {}) {
   const external = appState.externalSearch;
   if (!selected || !external || external.pending || !appState.snapshot) return null;
+  const directory = siteMode(appState.snapshot) === 'directory';
+  const nominationConfig = directory ? readRuntimeConfig({ documentObject, windowObject }).forms.calBarNomination : null;
+  if (directory && !normalizeCalBarNominationConfig(nominationConfig)?.canPrefill) {
+    external.error = 'The nomination form is not available. Please try again later.';
+    renderApplication(windowObject);
+    return null;
+  }
 
-  if (selected.gameId !== appState.gameId) {
+  if (!directory && selected.gameId !== appState.gameId) {
     external.error = 'Choose the external place again for the currently selected game.';
     external.retry = null;
     renderApplication(windowObject);
@@ -101,6 +111,24 @@ export async function createExternalVenueWithoutAttendance({
     const response = await postAddExternalVenue(selected, documentObject, windowObject);
     const venueAlreadyKnown = canonicalVenueWasKnown(appState.snapshot, response.venue?.venue_id);
     const venue = upsertCanonicalVenue(appState.snapshot, response.venue);
+
+    if (directory) {
+      const href = buildCalBarNominationPrefillUrl(nominationConfig, { venueId: venue.venue_id, venueName: venue.name });
+      external.selected = null;
+      external.retry = null;
+      external.error = null;
+      const dialog = documentObject.querySelector('#external-venue-dialog');
+      if (dialog?.open) dialog.close();
+      const dropdown = documentObject.querySelector('#search-dropdown');
+      if (dropdown) dropdown.hidden = true;
+      // Do not select or focus the Community Location in the Cal Bar directory.
+      renderApplication(windowObject);
+      const title = `Nominate as a ${ACTIVE_INSTANCE_CONFIG.terminology.designatedVenueSingular}`;
+      let opened = false;
+      try { opened = Boolean(windowObject.CGBGoogleFormHost?.open?.(href, { title })); } catch (_) {}
+      if (!opened) windowObject.location.href = href;
+      return venue;
+    }
 
     appState.selectedVenueId = venue.venue_id;
     appState.listQuery = '';

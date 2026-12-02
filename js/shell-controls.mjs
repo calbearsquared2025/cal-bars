@@ -10,7 +10,7 @@ import {
   buildListingUpdatePrefillUrl,
   resolveListingUpdateVenue
 } from './listing-update-core.mjs';
-import { getWatchParty } from './core.mjs';
+import { getWatchParty, siteMode, directoryContributionCopy } from './core.mjs';
 import {
   buildWatchPartyIssueUrl,
   resolveWatchPartyIssueContext
@@ -135,6 +135,8 @@ function syncContributionStructure() {
 function updateResponsiveCommandLabels() {
   const mobile = isMobileLayout();
   const venue = selectedVenue();
+  const directory = siteMode(appState()?.snapshot) === 'directory';
+  const copy = directoryContributionCopy();
   const desktopInlineAdd = !mobile &&
     document.body.dataset.commandSurface === 'add' &&
     document.body.dataset.searchMode === 'add-location';
@@ -156,9 +158,9 @@ function updateResponsiveCommandLabels() {
   }
   const addTitle = document.querySelector('#add-surface-title');
   const addIntro = document.querySelector('#add-surface > .command-surface__shell > .command-surface__intro');
-  if (addTitle) addTitle.textContent = mobile ? 'Add to the map' : `Add to ${PRODUCT_NAME}`;
+  if (addTitle) addTitle.textContent = mobile && !directory ? 'Add to the map' : `Add to ${PRODUCT_NAME}`;
   if (addIntro && !desktopInlineAdd) {
-    addIntro.textContent = mobile
+    addIntro.textContent = directory ? copy.intro : mobile
       ? 'Choose what you would like to add or correct.'
       : venue
         ? 'Choose an action for the selected location, or search for another location.'
@@ -169,19 +171,19 @@ function updateResponsiveCommandLabels() {
     dom.addCalBarTitle.textContent = mobile ? 'Tell us about this location' : 'Tell us about a location';
   }
   if (dom.addSomewhereElseTitle && !desktopInlineAdd) {
-    dom.addSomewhereElseTitle.textContent = mobile
+    dom.addSomewhereElseTitle.textContent = directory ? copy.heading : mobile
       ? 'Add somewhere else'
       : venue ? 'Add somewhere else' : 'New location';
   }
   if (dom.addSomewhereElseIntro && !desktopInlineAdd) {
     dom.addSomewhereElseIntro.hidden = !mobile;
-    dom.addSomewhereElseIntro.textContent = `Search for a place that isn’t listed in ${PRODUCT_NAME} yet.`;
+    dom.addSomewhereElseIntro.textContent = directory ? copy.search : `Search for a place that isn’t listed in ${PRODUCT_NAME} yet.`;
   }
   if (dom.addNewLocationTitle) {
-    dom.addNewLocationTitle.textContent = 'Search for another location';
+    dom.addNewLocationTitle.textContent = directory ? copy.heading : 'Search for another location';
   }
   if (dom.addNewLocationDetail) {
-    dom.addNewLocationDetail.textContent = mobile
+    dom.addNewLocationDetail.textContent = directory ? copy.search : mobile
       ? 'Find a place that isn’t listed yet.'
       : `Find a place that isn’t listed in ${PRODUCT_SHORT_NAME} yet.`;
   }
@@ -297,9 +299,10 @@ function setSearchMode(mode = 'existing', { refresh = true } = {}) {
   if (state) state.searchMode = mode;
   const addingLocation = mode === 'add-location';
   document.body.dataset.searchMode = mode;
-  dom.searchTitle.textContent = addingLocation ? 'Search for another location' : 'Search locations';
+  const directory = siteMode(state?.snapshot) === 'directory';
+  dom.searchTitle.textContent = addingLocation ? (directory ? directoryContributionCopy().heading : 'Search for another location') : 'Search locations';
   dom.searchIntro.textContent = addingLocation
-    ? `Find a place that isn’t listed in ${PRODUCT_NAME} yet.`
+    ? (directory ? directoryContributionCopy().search : `Find a place that isn’t listed in ${PRODUCT_NAME} yet.`)
     : `Find a location already listed in ${PRODUCT_NAME}.`;
   dom.searchInput.placeholder = addingLocation ? 'Venue or address' : 'City, ZIP, or venue';
   if (mode !== 'existing') dom.addLocationSearch.hidden = true;
@@ -435,7 +438,7 @@ function beginContribution(intent, {
   venueId: requestedVenueId = ''
 } = {}) {
   const state = appState();
-  if (intent === CONTRIBUTION_INTENTS.watchParty && state?.snapshot?.siteMode === 'directory') return false;
+  if (intent === CONTRIBUTION_INTENTS.watchParty && siteMode(state?.snapshot) === 'directory') return false;
   const venue = requestedVenueId
     ? state?.snapshot?.venues?.find((item) => item.venue_id === requestedVenueId) || null
     : selectedVenue(state);

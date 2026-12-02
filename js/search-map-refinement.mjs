@@ -1,6 +1,8 @@
 import { clearSelectedMapVenue } from './app-state.mjs';
 import {
   NEARBY_RADIUS_MILES,
+  siteMode,
+  directoryContributionCopy,
   getFanCount,
   getWatchParty,
   rankNearbyVenues,
@@ -43,12 +45,12 @@ function setAddLocationCopy(button, prefix) {
   if (!button) return;
   button.replaceChildren(document.createTextNode(prefix));
   const strong = document.createElement('strong');
-  strong.textContent = 'Search for another location.';
+  strong.textContent = siteMode(appState()?.snapshot) === 'directory' ? directoryContributionCopy().heading + '.' : 'Search for another location.';
   button.append(strong);
 }
 
 function restoreMobileAddLocationCopy(button) {
-  setAddLocationCopy(button, 'Watching somewhere else? ');
+  setAddLocationCopy(button, siteMode(appState()?.snapshot) === 'directory' ? 'Know a bar? ' : 'Watching somewhere else? ');
 }
 
 function placeAddLocationAction() {
@@ -331,15 +333,16 @@ function syncDesktopAddCopy() {
   const intro = document.querySelector('#add-surface > .command-surface__shell > .command-surface__intro');
   const sectionTitle = document.querySelector('#add-somewhere-else-title');
   const sectionIntro = document.querySelector('#add-surface .add-somewhere-else > .command-surface__intro');
+  const directory = siteMode(appState()?.snapshot) === 'directory';
   if (intro) {
-    intro.textContent = venue
+    intro.textContent = directory ? directoryContributionCopy().intro : venue
       ? 'Choose an action for this location. To add a different place, search below.'
       : 'To add a Watch Party, contribute details, or report a problem for a location already in CGB, select it on the map or in Locations first. If the place isn’t listed yet, search below to add it.';
   }
-  if (sectionTitle) sectionTitle.textContent = venue ? 'Different location?' : 'Place not listed yet?';
+  if (sectionTitle) sectionTitle.textContent = directory ? directoryContributionCopy().heading : venue ? 'Different location?' : 'Place not listed yet?';
   if (sectionIntro) {
     sectionIntro.hidden = false;
-    sectionIntro.textContent = venue
+    sectionIntro.textContent = directory ? directoryContributionCopy().search : venue
       ? 'Search for a venue or address that isn’t listed in CGB yet.'
       : 'Search for the venue or address below.';
   }

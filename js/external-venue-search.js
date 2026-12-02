@@ -25,6 +25,9 @@ import {
   showNewLocationContributionPrompt
 } from './new-location-contribution-prompt.mjs';
 import { readRuntimeConfig } from './config.mjs';
+import { siteMode } from './core.mjs';
+import { ACTIVE_INSTANCE_CONFIG } from './instance-config.mjs';
+import { createExternalVenueWithoutAttendance } from './external-venue-contribution.js';
 import { trackCgbEvent } from './analytics.mjs';
 
 const SEARCH_DEBOUNCE_MS = 600;
@@ -212,7 +215,7 @@ function manualAddButton() {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'missing-location-link text-button';
-  button.textContent = MANUAL_ADD_COPY;
+  button.textContent = siteMode(appState.snapshot) === 'directory' ? 'Can’t find it? Enter the venue and address' : MANUAL_ADD_COPY;
   button.addEventListener('click', openManualAddFlow);
   return button;
 }
@@ -436,7 +439,12 @@ function renderConfirmation() {
   dom.externalError.textContent = state.error || '';
   dom.externalConfirm.disabled = state.pending;
   dom.externalCancel.disabled = state.pending;
-  dom.externalConfirm.textContent = state.pending
+  const directory = siteMode(appState.snapshot) === 'directory';
+  const label = ACTIVE_INSTANCE_CONFIG.terminology.designatedVenueSingular;
+  dom.externalDisclosure.textContent = directory
+    ? `Nominate this venue as a ${label}. It will appear in the directory only if approved as a ${label}.`
+    : `This place isn’t on ${ACTIVE_INSTANCE_CONFIG.identity.productName} yet. Each add option below will publish it immediately as a Community Location.`;
+  dom.externalConfirm.textContent = directory ? (state.pending ? 'Preparing form…' : `Nominate as a ${label}`) : state.pending
     ? 'Adding location…'
     : state.retry
       ? 'Retry'
@@ -815,6 +823,9 @@ async function joinSelectedExternalVenue() {
   const state = ensureExternalState();
   const selected = state.retry || state.selected;
   if (!selected || state.pending || appState.fanIntent.pending) return false;
+  if (siteMode(appState.snapshot) === 'directory') {
+    return Boolean(await createExternalVenueWithoutAttendance({ selected }));
+  }
   if (selected.gameId !== appState.gameId) {
     state.error = 'Choose the external place again for the currently selected game.';
     state.retry = null;
@@ -941,6 +952,7 @@ async function bootExternalVenueSearch() {
       state.error = null;
       if (dom.externalDialog.open) dom.externalDialog.close();
     }
+    if (state.selected && !state.pending) renderConfirmation();
     if (state.manual && state.manual.gameId !== appState.gameId && !state.manual.pending) {
       cancelManualFlow();
     }

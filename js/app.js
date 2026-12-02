@@ -23,6 +23,7 @@ import {
   resolveSiteGame,
   siteMode,
   isDirectoryView,
+  archiveSeasonTitle,
   directoryVenues,
   resolveVenueRouteParam,
   selectDefaultGame,
@@ -350,14 +351,18 @@ function renderHeaderAndStats() {
   if (dom.partyStat.closest('.opening-stat__item')) dom.partyStat.closest('.opening-stat__item').hidden = directory;
   const legend = document.querySelector('.map-legend');
   if (legend) legend.hidden = directory;
-  const eventTitle = gameEventTitle(game);
+  const eventTitle = directory ? 'Archive' : gameEventTitle(game);
   if (dom.headerGameTitle) {
     dom.headerGameTitle.textContent = eventTitle;
     dom.headerGameTitle.hidden = !eventTitle;
   }
-  dom.headerGameLabel.textContent = directory ? `${ACTIVE_INSTANCE_CONFIG.identity.schoolShortName} Football Season History` : gameTitle(game);
+  dom.headerGameLabel.textContent = directory ? archiveSeasonTitle(state.snapshot) : gameTitle(game);
   dom.headerKickoff.textContent = directory ? '' : formatKickoff(game);
   dom.headerKickoff.hidden = directory;
+  const listIntro = document.querySelector('.tray-list__intro');
+  if (listIntro) listIntro.textContent = directory
+    ? `Explore nearby ${ACTIVE_INSTANCE_CONFIG.terminology.designatedVenuePlural} or suggest a new location.`
+    : `Choose a location to see venue details, ${ACTIVE_INSTANCE_CONFIG.identity.fanSingular} activity, and ${ACTIVE_INSTANCE_CONFIG.terminology.watchPartyPlural} for this game.`;
   const partyCount = getWatchPartiesForGame(state.snapshot, state.gameId).length;
   dom.partyStat.textContent = `${partyCount} watch ${partyCount === 1 ? 'party' : 'parties'} for this game`;
   dom.locationStat.textContent = directory
@@ -393,9 +398,8 @@ function renderGameDialog() {
   if (directory) {
     const back = document.createElement('button');
     back.type = 'button';
-    back.className = 'game-option';
-    back.textContent = `Back to ${ACTIVE_INSTANCE_CONFIG.terminology.designatedVenuePlural}`;
-    back.dataset.selected = String(!state.gameId);
+    back.className = 'game-option game-option--back';
+    back.append(createIcon('arrow-left'), document.createTextNode(`Back to ${ACTIVE_INSTANCE_CONFIG.terminology.designatedVenuePlural}`));
     back.addEventListener('click', () => {
       selectGame(null);
       dom.gameDialog.close();

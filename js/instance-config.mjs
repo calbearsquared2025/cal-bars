@@ -79,8 +79,8 @@ export const CAL_INSTANCE_CONFIG = freeze({
     affiliationDisclaimer: 'Not affiliated with Cal Athletics or the California Alumni Association',
     about: freeze({
       heading: 'Cal Golden Bars',
-      intro: 'Cal Golden Bars helps Cal fans find each other on game day.',
-      communityDescription: 'locations with persistent Cal communities — along with fan-added locations where you may find a fellow Bear watching the game.',
+      intro: 'Cal Golden Bars helps Cal fans find each other year-round.',
+      communityDescription: 'locations with established Cal communities — and connect with fellow Bears.',
       hostPrompt: 'Own or manage a bar hosting a Cal event?',
       ownerLine: 'Cal Golden Bars is built and maintained by Matthew Putzulu.'
     }),
@@ -271,8 +271,8 @@ export const TEST_INSTANCE_CONFIG = freeze({
     affiliationDisclaimer: 'Fictional local portability fixture — not a real school or public service',
     about: freeze({
       heading: 'Test Fox Bars',
-      intro: 'Test Fox Bars helps Test U fans of the Test Foxes find each other on game day.',
-      communityDescription: 'locations with persistent Test U communities — along with fan-added locations where you may find a fellow Fox watching the game.',
+      intro: 'Test Fox Bars helps Test U fans of the Test Foxes find each other year-round.',
+      communityDescription: 'locations with established Test U communities — and connect with fellow Foxes.',
       hostPrompt: 'Own or manage a bar hosting a Test U event?',
       ownerLine: 'Fictional Test University portability fixture.'
     }),
