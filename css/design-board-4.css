@@ -700,6 +700,16 @@ body[data-view="detail"] #app {
     text-transform: uppercase;
   }
 
+  body[data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--selected .selected-card .action-row:has(> .selected-card__share:only-child) {
+    grid-template-columns: clamp(78px, 25vw, 96px);
+    margin-inline: 0;
+  }
+
+  body[data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--selected .selected-card .action-row > .selected-card__share:only-child {
+    grid-column: 1;
+    min-height: 44px;
+  }
+
   body[data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--selected .selected-card .action-row > .selected-card__share .ui-icon {
     width: 17px;
     height: 17px;

@@ -417,6 +417,13 @@
     padding-bottom: .08em !important;
   }
 
+  body[data-directory-view="true"] .site-header #header-game-label,
+  body[data-directory-view="true"] .site-header .game-button__eyebrow {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
   /* Standard iPhones fit one line; narrow screens and enlarged text can wrap. */
   .site-header #header-kickoff {
     grid-column: 1 !important;

@@ -24,6 +24,7 @@ import {
   siteMode,
   isDirectoryView,
   archiveSeasonTitle,
+  directoryTitle,
   directoryVenues,
   resolveVenueRouteParam,
   selectDefaultGame,
@@ -351,12 +352,12 @@ function renderHeaderAndStats() {
   if (dom.partyStat.closest('.opening-stat__item')) dom.partyStat.closest('.opening-stat__item').hidden = directory;
   const legend = document.querySelector('.map-legend');
   if (legend) legend.hidden = directory;
-  const eventTitle = directory ? 'Archive' : gameEventTitle(game);
+  const eventTitle = directory ? archiveSeasonTitle(state.snapshot) : directorySeason ? 'Archive' : gameEventTitle(game);
   if (dom.headerGameTitle) {
     dom.headerGameTitle.textContent = eventTitle;
     dom.headerGameTitle.hidden = !eventTitle;
   }
-  dom.headerGameLabel.textContent = directory ? archiveSeasonTitle(state.snapshot) : gameTitle(game);
+  dom.headerGameLabel.textContent = directory ? directoryTitle() : gameTitle(game);
   dom.headerKickoff.textContent = directory ? '' : formatKickoff(game);
   dom.headerKickoff.hidden = directory;
   const listIntro = document.querySelector('.tray-list__intro');
@@ -395,11 +396,12 @@ function renderGameDialog() {
   dom.gameList.replaceChildren();
   const directory = siteMode(state.snapshot) === 'directory';
   const currentGameId = directory ? null : selectDefaultGame(state.snapshot.games)?.game_id;
+  dom.gameDialog.querySelector('.dialog-header h2').textContent = directory ? 'Season Archive' : 'Choose a game';
   if (directory) {
     const back = document.createElement('button');
     back.type = 'button';
     back.className = 'game-option game-option--back';
-    back.append(createIcon('arrow-left'), document.createTextNode(`Back to ${ACTIVE_INSTANCE_CONFIG.terminology.designatedVenuePlural}`));
+    back.append(createIcon('arrow-left'), document.createTextNode(`Back to ${directoryTitle()}`));
     back.addEventListener('click', () => {
       selectGame(null);
       dom.gameDialog.close();

@@ -248,9 +248,13 @@ export function archiveSeason(snapshot) {
   return seasons.length ? Math.max(...seasons) : null;
 }
 
-export function archiveSeasonTitle(snapshot, instance = ACTIVE_INSTANCE_CONFIG) {
+export function archiveSeasonTitle(snapshot) {
   const season = archiveSeason(snapshot);
-  return `${season ? season + ' ' : ''}${instance.identity.schoolShortName} Football Season`;
+  return `${season ? season + ' ' : ''}Season Archive`;
+}
+
+export function directoryTitle(instance = ACTIVE_INSTANCE_CONFIG) {
+  return `${instance.terminology.designatedVenueSingular} Directory`;
 }
 
 export function directoryVenues(snapshot) {
