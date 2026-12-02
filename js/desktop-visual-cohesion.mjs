@@ -186,8 +186,8 @@ export function installDesktopVisualCohesionStyles(documentObject = globalThis.d
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 18px;
-        padding: 0 18px;
+        gap: clamp(4px, .65vw, 10px);
+        padding: 0 12px;
         color: var(--cgb-ink-500, #687280);
         background: var(--cgb-warm-50, #f7f6f2);
         border-top: 1px solid rgba(1, 1, 51, .08);
@@ -195,6 +195,12 @@ export function installDesktopVisualCohesionStyles(documentObject = globalThis.d
         clip-path: none !important;
         font-size: var(--text-2xs, .6875rem);
         white-space: nowrap;
+      }
+
+      .site-footer > span:first-child {
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
       }
 
       .site-footer a,

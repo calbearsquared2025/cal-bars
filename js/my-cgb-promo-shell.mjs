@@ -1,4 +1,5 @@
 import { cloneAboutContent } from './about-content.mjs';
+import { appearanceSettingHtml } from './appearance-setting.mjs';
 import { markCgbPerformance } from './performance.mjs';
 import {
   setActiveCommand,
@@ -123,6 +124,7 @@ function ensurePromoSurface() {
             <p>Create a profile to save favorite places, keep your attendance history, and build your CGB progress. Browsing still works without an account.</p>
           </div>
           <button class="primary-button my-cgb-promo-sign-in" type="button" data-my-cgb-sign-in>Sign in to My CGB</button>
+          ${appearanceSettingHtml()}
           <p class="my-cgb-promo-fine-print">No-email profiles stay on this browser and cannot be recovered on another device. Your sign-in identifiers stay private. Public profile and attendance visibility are separate choices.</p>
         </div>
         <section id="my-cgb-promo-leaderboard-view" class="my-cgb-promo-view public-community-section public-community-panel" role="tabpanel" aria-labelledby="my-cgb-promo-leaderboard-tab" data-my-cgb-promo-view="leaderboard" hidden>

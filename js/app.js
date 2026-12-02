@@ -45,6 +45,7 @@ import {
 } from './app-state.mjs';
 import { getVenueSeasonCount, legacyActivitySeason, venueActivityPresentation } from './venue-activity-core.mjs';
 import { createIcon } from './icons.mjs';
+import { appearanceMapStyle, bindMapAppearance } from './map-appearance.mjs';
 import { scrollGameListToCurrent } from './game-dialog-scroll.mjs';
 import { firstUsMapTilerResult } from './map-geocoding-core.mjs';
 import { nearbyLocationControlPresentation, normalizedUserLocation } from './nearby-location-core.mjs';
@@ -507,7 +508,7 @@ function initMap() {
   }
   state.map = new sdk.Map({
     container: dom.map,
-    style: MAPTILER_STYLE,
+    style: appearanceMapStyle(MAPTILER_STYLE),
     center: [...runtimeConfig.defaultGeography.center],
     zoom: runtimeConfig.defaultGeography.zoom,
     navigationControl: false,
@@ -516,6 +517,7 @@ function initMap() {
     attributionControl: { compact: 'auto' },
     fadeDuration: 100
   });
+  bindMapAppearance(state.map, MAPTILER_STYLE);
   if (!bounds.isEmpty()) {
     state.map.fitBounds(bounds, { padding: 56, maxZoom: 7, duration: 0 });
   }

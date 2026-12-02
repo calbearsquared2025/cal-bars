@@ -8,6 +8,8 @@
   <link rel="canonical" href="https://calgoldenbars.com/locations/kells-irish-restaurant-and-pub/">
   <meta name="theme-color" media="(max-width: 899px)" content="#eef4fa">
   <meta name="theme-color" media="(min-width: 900px)" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <script src="js/appearance.js"></script>
   <meta
     name="cgb-data-endpoint"
     content="https://script.google.com/macros/s/AKfycbx5Y4nfnKe7KyaSQHOEvYqpSVtcG7z6KFf1aAnD1NEvIf5y3Xlj1hHUECudo49V4tGlJw/exec"
@@ -130,6 +132,7 @@
   <link rel="stylesheet" href="css/account-favorites-navigation.css">
   <link rel="stylesheet" href="css/support-dialog.css">
   <link rel="stylesheet" href="css/privacy-dialog.css">
+  <link rel="stylesheet" href="css/appearance.css">
   <style>
     .map-view,
     .map {
@@ -530,10 +533,23 @@
     <span aria-hidden="true">·</span>
     <button id="about-button" class="text-button" type="button">About</button>
     <span aria-hidden="true">·</span>
+    <button id="appearance-button" class="text-button" type="button" aria-haspopup="dialog" aria-controls="appearance-dialog">Appearance</button>
+    <span aria-hidden="true">·</span>
     <button id="privacy-button" class="text-button" type="button">Privacy</button>
     <span aria-hidden="true">·</span>
     <a href="/admin">Admin</a>
   </footer>
+
+  <dialog id="appearance-dialog" class="about-dialog appearance-dialog" aria-labelledby="appearance-dialog-title">
+    <form method="dialog" class="dialog-shell">
+      <div class="dialog-header">
+        <h2 id="appearance-dialog-title">Appearance</h2>
+        <button class="icon-button" type="submit" aria-label="Close appearance">×</button>
+      </div>
+      <div data-appearance-setting></div>
+      <p class="appearance-help">System follows your device’s appearance. Your preference is saved on this device.</p>
+    </form>
+  </dialog>
 
   <dialog id="manual-copy-dialog" class="manual-copy-panel" aria-labelledby="manual-copy-title">
     <form method="dialog" class="manual-copy-shell">
@@ -608,6 +624,7 @@
   <script type="module" src="js/snapshot-refresh.mjs"></script>
   <script type="module" src="js/app.js"></script>
   <script type="module" src="js/about-content.mjs"></script>
+  <script type="module" src="js/appearance-setting.mjs"></script>
   <script type="module" src="js/map-profile-bootstrap.mjs"></script>
   <script type="module" src="js/icon-upgrade.mjs"></script>
   <script type="module" src="js/shell-controls.mjs"></script>

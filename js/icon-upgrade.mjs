@@ -5,6 +5,7 @@ import { renderPhotoFormEntry } from './photo-form.js';
 import { renderFanExperiences } from './fan-experiences.mjs';
 import { arrangeDesktopVenueMedia, enhanceVenueProfile } from './venue-profile-enhancement.mjs';
 import { readRuntimeConfig } from './config.mjs';
+import { appearanceMapStyle, bindMapAppearance } from './map-appearance.mjs';
 
 let appConnected = false;
 let appConnectAttempts = 0;
@@ -224,7 +225,7 @@ function syncDetailLocalMap(root, venue, state) {
   const zoom = Number.isFinite(configuredZoom) ? configuredZoom : DETAIL_MAP_ZOOM;
   const map = new sdk.Map({
     container,
-    style,
+    style: appearanceMapStyle(style),
     center: [longitude, latitude],
     zoom,
     interactive: false,
@@ -235,6 +236,7 @@ function syncDetailLocalMap(root, venue, state) {
     fadeDuration: 0
   });
   detailLocalMap = map;
+  bindMapAppearance(map, style);
   map.on('load', () => {
     if (detailLocalMap !== map || detailLocalMapContainer !== container || detailLocalMapVenueId !== venue.venue_id) return;
     revealDetailLocalMap(container);

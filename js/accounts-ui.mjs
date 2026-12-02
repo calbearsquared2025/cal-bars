@@ -1,4 +1,5 @@
 import { CGB_ACCOUNTS_CONFIG } from './accounts-config.mjs';
+import { appearanceSettingHtml } from './appearance-setting.mjs';
 import {
   accountsConfigIsReady,
   buildFanRequest,
@@ -95,6 +96,7 @@ function buildDialog() {
           <strong>Make Cal Golden Bars yours.</strong>
           <p>Create a profile to save favorite places, keep your attendance history, and build your CGB progress. Browsing still works without an account.</p>
         </div>
+        ${appearanceSettingHtml()}
         <div class="accounts-provider-actions">
           <button class="accounts-provider-button accounts-provider-button--google" type="button" data-account-provider="google" aria-label="Sign in with Google">
             <img src="https://developers.google.com/static/identity/gsi/web/images/standard-button-white.png" width="354" height="80" alt="" referrerpolicy="no-referrer">
@@ -179,6 +181,7 @@ function buildDialog() {
               <h3 id="accounts-profile-title">Profile</h3>
             </div>
           </div>
+          ${appearanceSettingHtml()}
           <form class="accounts-profile-form">
             <label>
               <span>Display name</span>

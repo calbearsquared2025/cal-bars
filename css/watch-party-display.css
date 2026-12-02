@@ -6,7 +6,7 @@
     linear-gradient(90deg, rgba(1, 1, 51, .52), rgba(1, 1, 51, .04) 78%),
     url("../assets/venue-cartography.svg"),
     radial-gradient(ellipse at 93% 18%, rgba(52, 110, 176, .45), transparent 68%),
-    var(--cgb-navy-950, #010133);
+    var(--brand-primary-dark, #010133);
   --cgb-watch-party-material:
     linear-gradient(155deg, rgba(255, 255, 255, .46), rgba(255, 255, 255, .13) 52%, rgba(138, 80, 0, .085)),
     radial-gradient(ellipse at 12% 5%, rgba(255, 255, 255, .20), transparent 70%),

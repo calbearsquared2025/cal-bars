@@ -732,7 +732,7 @@ body[data-view="detail"] #app {
 @media (min-width: 900px) {
   :root {
     --header-height: max(96px, calc(3rem + 48px));
-    --footer-height: 30px;
+    --footer-height: max(30px, 1.875rem);
   }
 
   .site-header {
