@@ -15,7 +15,8 @@ function installStyles() {
         height: 96px !important;
         margin: 0 !important;
         overflow: hidden !important;
-        border-radius: 22px 22px 0 0 !important;
+        border-radius: var(--cgb-tray-peek-radius, 22px) var(--cgb-tray-peek-radius, 22px) 0 0 !important;
+        border-color: var(--cgb-tray-peek-border, rgba(1, 1, 51, .1));
       }
 
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek:not(.tray--draggable) {

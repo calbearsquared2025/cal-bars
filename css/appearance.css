@@ -46,8 +46,10 @@
   --cgb-action-bg: var(--brand-secondary);
   --cgb-action-fg: var(--brand-primary-dark);
   --cgb-action-hover-bg: #ffd15a;
-  --cgb-tray-peek-top: #1c2b44;
-  --cgb-tray-peek-bottom: var(--theme-surface);
+  --cgb-tray-peek-top: var(--brand-primary-dark);
+  --cgb-tray-peek-bottom: #122448;
+  --cgb-tray-peek-radius: 24px;
+  --cgb-tray-peek-border: transparent;
   --cgb-tray-cal-marker: #b1cdf7;
   --cgb-tray-scrolled-grip: var(--brand-secondary);
   --cgb-add-context-link: var(--theme-link);
