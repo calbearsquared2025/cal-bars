@@ -48,7 +48,7 @@
   --cgb-action-hover-bg: #ffd15a;
   --cgb-tray-peek-top: #1c2b44;
   --cgb-tray-peek-bottom: var(--theme-surface);
-  --cgb-tray-cal-marker: var(--brand-secondary);
+  --cgb-tray-cal-marker: #b1cdf7;
   --cgb-tray-scrolled-grip: var(--brand-secondary);
   --cgb-add-context-link: var(--theme-link);
   --cgb-desktop-add-context-bg: var(--theme-raised);
@@ -116,13 +116,26 @@
   border-color: var(--theme-border);
 }
 [data-appearance="dark"] :is(.map-view, #map, .detail-local-map) {
-  background-color: #202d3b;
+  background-color: #34465b;
 }
 [data-appearance="dark"] :is(.maplibregl-ctrl-group, .maptilersdk-ctrl-group) {
   background: var(--theme-surface) !important;
   border-color: var(--theme-border) !important;
 }
 [data-appearance="dark"] :is(.maplibregl-ctrl-group, .maptilersdk-ctrl-group) button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+
+/* Preserve native attribution content, links and expansion behavior. */
+[data-appearance="dark"] :is(.maplibregl-ctrl-attrib, .maptilersdk-ctrl-attrib) {
+  background-color: #18263b;
+  color: #e0e8f3;
+}
+[data-appearance="dark"] :is(.maplibregl-ctrl-attrib, .maptilersdk-ctrl-attrib) a {
+  color: inherit;
+}
+[data-appearance="dark"] :is(.maplibregl-ctrl-attrib-button, .maptilersdk-ctrl-attrib-button) {
+  background-color: transparent;
   filter: invert(1);
 }
 [data-appearance="dark"] .map-actions #near-me-button {
@@ -135,21 +148,21 @@
   border-color: var(--theme-border);
 }
 [data-appearance="dark"] :is(.cgb-marker.marker--cal-bar .marker-pin, .map-legend__marker--cal-bar) {
-  background: var(--cgb-gold-400);
-  border-color: var(--cgb-gold-400);
+  background: var(--cgb-tray-cal-marker);
+  border-color: var(--cgb-tray-cal-marker);
 }
 [data-appearance="dark"] :is(.cgb-marker.marker--cal-bar .marker-pin, .map-legend__marker--cal-bar)::after {
   background: var(--brand-primary-dark);
 }
 [data-appearance="dark"] .cgb-marker.marker--fan-added .marker-pin {
-  background: #202d3b;
+  background: #34465b;
   border-color: #b1cdf7;
 }
 [data-appearance="dark"] .cgb-marker.marker--fan-added .marker-pin::after {
   background: #b1cdf7;
 }
 [data-appearance="dark"] .map-legend__marker--fan-added {
-  background: #202d3b;
+  background: #34465b;
   border-color: #b1cdf7;
 }
 [data-appearance="dark"] .map-legend__marker--fan-added::after {
