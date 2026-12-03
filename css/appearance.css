@@ -54,12 +54,13 @@
   --cgb-desktop-add-context-bg: var(--theme-raised);
   --cgb-desktop-add-context-text: var(--theme-text);
   --theme-brand-navy: var(--brand-loading-background);
+  --theme-shell: var(--theme-brand-navy);
   --theme-fixed-primary: var(--brand-primary);
   --theme-fixed-primary-dark: var(--brand-primary-dark);
   --brand-primary-light: var(--theme-raised);
   --text-muted: var(--theme-muted);
   --brand-page-background: var(--theme-page);
-  --brand-mobile-safe-surface: var(--theme-surface);
+  --brand-mobile-safe-surface: var(--theme-shell);
   --brand-surface: var(--theme-surface);
   --brand-text: var(--theme-text);
   --brand-text-muted: var(--theme-muted);
@@ -102,7 +103,7 @@
   --cal-blue-dark: var(--brand-primary-dark);
 }
 [data-appearance="dark"] .site-header {
-  --cgb-mobile-safe-surface: var(--theme-brand-navy);
+  --cgb-mobile-safe-surface: var(--theme-shell);
   --cgb-header-safe-area-blend: linear-gradient(transparent,transparent);
 }
 [data-appearance="dark"] .site-header .opening-stat {
@@ -199,8 +200,11 @@
 }
 [data-appearance="dark"] .mobile-command-bar {
   color: var(--theme-muted);
-  background: var(--theme-surface);
+  background: var(--theme-shell);
   border-color: var(--theme-border);
+}
+[data-appearance="dark"] .mobile-command--add[aria-current="page"] .mobile-command__add-mark {
+  color: var(--brand-primary-dark);
 }
 [data-appearance="dark"] .mobile-command[aria-current="page"] {
   color: var(--theme-text);
@@ -212,7 +216,7 @@
   background: var(--theme-brand-navy);
 }
 [data-appearance="dark"] .cgb-safe-area-fill--bottom {
-  background: var(--theme-surface);
+  background: var(--theme-shell);
 }
 
 /* Gold tickets have dark ink in both themes. Preserve the cutout against
