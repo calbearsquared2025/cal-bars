@@ -43,6 +43,16 @@
   --theme-text: #f1f4f8;
   --theme-muted: #b3c0d2;
   --theme-link: #b1cdf7;
+  --cgb-action-bg: var(--brand-secondary);
+  --cgb-action-fg: var(--brand-primary-dark);
+  --cgb-action-hover-bg: #ffd15a;
+  --cgb-tray-peek-top: #1c2b44;
+  --cgb-tray-peek-bottom: var(--theme-surface);
+  --cgb-tray-cal-marker: var(--brand-secondary);
+  --cgb-tray-scrolled-grip: var(--brand-secondary);
+  --cgb-add-context-link: var(--theme-link);
+  --cgb-desktop-add-context-bg: var(--theme-raised);
+  --cgb-desktop-add-context-text: var(--theme-text);
   --theme-brand-navy: var(--brand-loading-background);
   --theme-fixed-primary: var(--brand-primary);
   --theme-fixed-primary-dark: var(--brand-primary-dark);
@@ -78,7 +88,7 @@
 }
 
 /* Retain the original brand colors for surfaces designed as navy or gold. */
-[data-appearance="dark"] :is(.site-header, .add-context,
+[data-appearance="dark"] :is(.site-header, .add-context:where(:not(.add-context--empty)),
   .activity-card, .detail-game-context, .primary-button, .search-submit,
   .marker-star, .map-legend__marker--watch-party, .badge--cal) {
   --cgb-navy-950: var(--brand-primary-dark);
@@ -152,7 +162,7 @@
 }
 
 [data-appearance="dark"] :is(.search-field, .search-suggestions, .search-suggestions button,
-  .venue-tray, .tray-list__header, .secondary-button, .icon-button,
+  .venue-tray, .secondary-button, .icon-button,
   .site-footer, .add-action, .command-surface__back, .game-dialog, .about-dialog,
   .external-venue-dialog, .external-place-result) {
   background: var(--theme-surface);
@@ -167,7 +177,7 @@
   .add-action, .external-place-result):focus-visible {
   background: var(--theme-raised);
 }
-[data-appearance="dark"] :is(.search-field input, .command-surface input, .command-surface select,
+[data-appearance="dark"] :is(.command-surface input:where(:not(.search-field input)), .command-surface select,
   .command-surface textarea, dialog input, dialog select, dialog textarea,
   .accounts-shell input, .accounts-shell select, .accounts-shell textarea) {
   color: var(--theme-text);
@@ -228,9 +238,6 @@
 }
 
 @media (max-width: 899px) {
-  [data-appearance="dark"] .tray-summary {
-    color: var(--theme-text);
-  }
   [data-appearance="dark"] .tray--selected .selected-card__header {
     --cgb-navy-950: var(--brand-primary-dark);
     --cgb-navy-900: var(--brand-primary);
@@ -238,10 +245,6 @@
     --cgb-white: var(--brand-text-on-primary);
     --cgb-ink-900: var(--brand-text-on-primary);
     --cgb-ink-500: #c8d5e7;
-  }
-  [data-appearance="dark"] .venue-tray .tray-list__header {
-    --cgb-navy-950: var(--brand-primary-dark);
-    --cgb-white: var(--brand-text-on-primary);
   }
 }
 @media (min-width: 900px) {
@@ -287,10 +290,4 @@
   background: var(--theme-surface);
   color: var(--theme-link);
   border-color: var(--theme-border);
-}
-[data-appearance="dark"] .primary-button:hover:not(:disabled) {
-  color: var(--theme-fixed-primary-dark);
-}
-[data-appearance="dark"] .primary-button.intent-button[aria-pressed="true"]:hover:not(:disabled) {
-  color: var(--brand-text-on-primary);
 }

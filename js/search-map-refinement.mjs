@@ -288,7 +288,7 @@ function ensureDesktopAddSearchStyle() {
       #add-surface .desktop-add-search-slot .search-submit {
         min-height: 38px;
         padding: 6px 14px;
-        background: var(--cgb-navy-800, #0b2856);
+        background: var(--cgb-action-bg, var(--cgb-navy-800, #0b2856));
         border-radius: 8px;
         clip-path: none;
       }

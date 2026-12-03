@@ -96,7 +96,6 @@ function buildDialog() {
           <strong>Make Cal Golden Bars yours.</strong>
           <p>Create a profile to save favorite places, keep your attendance history, and build your CGB progress. Browsing still works without an account.</p>
         </div>
-        ${appearanceSettingHtml()}
         <div class="accounts-provider-actions">
           <button class="accounts-provider-button accounts-provider-button--google" type="button" data-account-provider="google" aria-label="Sign in with Google">
             <img src="https://developers.google.com/static/identity/gsi/web/images/standard-button-white.png" width="354" height="80" alt="" referrerpolicy="no-referrer">
@@ -125,6 +124,7 @@ function buildDialog() {
           </div>
         </form>
         <p class="accounts-fine-print">No-email profiles stay on this browser and cannot be recovered on another device. Your sign-in identifiers stay private. Public profile and attendance visibility are separate choices.</p>
+        ${appearanceSettingHtml()}
       </section>
 
       <section class="accounts-authenticated-error" hidden>

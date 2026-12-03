@@ -460,7 +460,7 @@
      that scrollport navy while keeping the lower overscroll surface white. */
   html body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--selected #tray-selected {
     background:
-      linear-gradient(var(--cgb-navy-950), var(--cgb-navy-950)) top / 100% 240px no-repeat,
+      linear-gradient(var(--brand-primary-dark), var(--brand-primary-dark)) top / 100% 240px no-repeat,
       var(--cgb-white) !important;
   }
 

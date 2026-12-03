@@ -228,8 +228,8 @@
   .command-surface .search-submit {
     min-height: 42px;
     padding: 0 15px;
-    color: var(--cgb-white);
-    background: var(--cgb-navy-950);
+    color: var(--cgb-action-fg, var(--cgb-white));
+    background: var(--cgb-action-bg, var(--cgb-navy-950));
     border: 0;
     border-radius: var(--radius-sm);
     clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
@@ -412,7 +412,7 @@
     appearance: none;
     width: max-content;
     padding: 0;
-    color: var(--cgb-navy-950);
+    color: var(--cgb-add-context-link, var(--cgb-navy-950));
     background: transparent;
     border: 0;
     font-family: var(--font-display);
@@ -425,7 +425,7 @@
   }
 
   .add-context__select-venue:hover {
-    color: var(--cgb-navy-800);
+    color: var(--cgb-add-context-link, var(--cgb-navy-800));
   }
 
   .add-context__select-venue:focus-visible {
@@ -675,14 +675,14 @@
   .map-toolbar .search-submit {
     min-height: 34px;
     padding: 6px 12px;
-    background: var(--cgb-navy-800, #0b2856);
+    background: var(--cgb-action-bg, var(--cgb-navy-800, #0b2856));
     border-radius: 7px;
     clip-path: none;
   }
 
   .map-toolbar .search-submit:hover {
-    color: var(--cgb-white, #fff);
-    background: var(--cgb-navy-900, #071e41);
+    color: var(--cgb-action-fg, var(--cgb-white, #fff));
+    background: var(--cgb-action-hover-bg, var(--cgb-navy-900, #071e41));
   }
 
   .map-toolbar .search-suggestions {
@@ -746,15 +746,15 @@
     align-items: start;
     gap: 8px;
     padding: 13px 16px 14px;
-    color: var(--cgb-white, #fff);
-    background: var(--cgb-navy-950, #010133);
+    color: var(--brand-text-on-primary, #fff);
+    background: var(--brand-primary-dark, #010133);
     border-bottom: 0;
     backdrop-filter: none;
   }
 
   .venue-tray .tray-list__header h2 {
     margin-top: 0;
-    color: var(--cgb-white, #fff);
+    color: var(--brand-text-on-primary, #fff);
     font-family: var(--font-display);
     font-size: 1.2rem;
   }

@@ -701,7 +701,7 @@ body[data-view="detail"] #app {
   }
 
   body[data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--selected .selected-card .action-row:has(> .selected-card__share:only-child) {
-    grid-template-columns: clamp(78px, 25vw, 96px);
+    grid-template-columns: 88px;
     margin-inline: 0;
   }
 

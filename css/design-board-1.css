@@ -419,8 +419,8 @@ body[data-directory-view="true"] .opening-stat strong {
 .search-submit {
   min-height: 36px;
   padding: 7px 12px;
-  color: var(--cgb-white);
-  background: var(--cgb-navy-950);
+  color: var(--cgb-action-fg, var(--cgb-white));
+  background: var(--cgb-action-bg, var(--cgb-navy-950));
   border: 0;
   border-radius: 0;
   font-family: var(--font-condensed);
@@ -432,8 +432,8 @@ body[data-directory-view="true"] .opening-stat strong {
 }
 
 .search-submit:hover {
-  color: var(--cgb-navy-950);
-  background: var(--cgb-gold-400);
+  color: var(--cgb-action-fg, var(--cgb-navy-950));
+  background: var(--cgb-action-hover-bg, var(--cgb-gold-400));
 }
 
 .search-suggestions {

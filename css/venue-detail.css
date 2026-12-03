@@ -419,6 +419,14 @@ body[data-view="detail"] .venue-detail > .action-row.detail-primary-actions > .d
   clip-path: none !important;
 }
 
+/* Without the attendance action, Share remains a compact secondary control. */
+body[data-view="detail"] .venue-detail > .action-row.detail-primary-actions > .detail-share:only-child,
+#tray-selected > #venue-detail > .action-row.detail-primary-actions > .detail-share:only-child {
+  width: 100px !important;
+  min-height: 44px !important;
+  justify-self: start;
+}
+
 body[data-view="detail"] .venue-detail > .action-row.detail-primary-actions > .detail-share {
   display: inline-flex !important;
   align-items: center !important;

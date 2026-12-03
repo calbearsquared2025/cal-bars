@@ -127,15 +127,15 @@
 }
 
 .primary-button {
-  color: var(--cgb-white);
-  background: var(--cgb-navy-950);
-  border: 1px solid var(--cgb-navy-950);
+  color: var(--cgb-action-fg, var(--cgb-white));
+  background: var(--cgb-action-bg, var(--cgb-navy-950));
+  border: 1px solid var(--cgb-action-bg, var(--cgb-navy-950));
   box-shadow: none;
 }
 
 .primary-button:hover:not(:disabled) {
-  color: var(--cgb-navy-950);
-  background: var(--cgb-gold-400);
+  color: var(--cgb-action-fg, var(--cgb-navy-950));
+  background: var(--cgb-action-hover-bg, var(--cgb-gold-400));
   border-color: var(--cgb-gold-500);
   transform: translateY(-1px);
 }

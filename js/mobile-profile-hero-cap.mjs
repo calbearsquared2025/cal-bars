@@ -54,7 +54,7 @@ function installStyles(documentObject = document) {
     @media (max-width: 899px) {
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek {
         height: 126px !important;
-        background: linear-gradient(180deg, #09093b, var(--cgb-navy-950) 88%) !important;
+        background: linear-gradient(180deg, var(--cgb-tray-peek-top, #09093b), var(--cgb-tray-peek-bottom, var(--brand-primary-dark)) 88%) !important;
       }
 
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek .tray-handle {
@@ -62,7 +62,7 @@ function installStyles(documentObject = document) {
       }
 
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--selected .tray-handle {
-        background: var(--cgb-navy-950) !important;
+        background: var(--brand-primary-dark) !important;
         transition: background-color 140ms ease;
       }
 
@@ -74,7 +74,7 @@ function installStyles(documentObject = document) {
 
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek .tray-peek,
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek #browse-locations-button {
-        color: var(--cgb-white) !important;
+        color: var(--brand-text-on-primary) !important;
         background: transparent !important;
       }
 
@@ -94,7 +94,7 @@ function installStyles(documentObject = document) {
       }
 
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek #browse-locations-button .tray-summary__copy strong {
-        color: var(--cgb-white) !important;
+        color: var(--brand-text-on-primary) !important;
         font-family: var(--font-condensed, "Barlow Condensed", "Arial Narrow", sans-serif) !important;
         font-size: 1.05rem !important;
         font-weight: 900 !important;
@@ -116,7 +116,7 @@ function installStyles(documentObject = document) {
         align-items: center !important;
         justify-self: end !important;
         gap: 3px !important;
-        color: var(--cgb-white) !important;
+        color: var(--brand-text-on-primary) !important;
         font-family: var(--font-ui) !important;
         white-space: normal !important;
       }
@@ -133,7 +133,7 @@ function installStyles(documentObject = document) {
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek #browse-locations-button .tray-summary__count-label {
         display: grid !important;
         gap: 0 !important;
-        color: var(--cgb-white) !important;
+        color: var(--brand-text-on-primary) !important;
         font-family: var(--font-ui) !important;
         font-size: var(--text-2xs) !important;
         font-weight: 850 !important;
@@ -152,23 +152,27 @@ function installStyles(documentObject = document) {
         color: var(--cgb-gold-300) !important;
       }
 
-      body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek #browse-locations-button .tray-summary__marker[data-kind="fan-added"],
+      body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek #browse-locations-button .tray-summary__marker[data-kind="fan-added"] {
+        background: var(--brand-text-on-primary) !important;
+        border-color: var(--brand-text-on-primary) !important;
+      }
+
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek #browse-locations-button .tray-summary__marker[data-kind="cal-bar"] {
-        background: var(--cgb-white) !important;
-        border-color: var(--cgb-white) !important;
+        background: var(--cgb-tray-cal-marker, var(--brand-text-on-primary)) !important;
+        border-color: var(--cgb-tray-cal-marker, var(--brand-text-on-primary)) !important;
       }
 
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek #browse-locations-button .tray-summary__marker[data-kind="fan-added"]::after,
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek #browse-locations-button .tray-summary__marker[data-kind="cal-bar"]::after {
-        background: var(--cgb-navy-950) !important;
+        background: var(--brand-primary-dark) !important;
       }
 
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--selected[data-profile-hero-passed="true"] .tray-handle {
-        background: var(--cgb-white, #fff) !important;
+        background: var(--brand-surface, #fff) !important;
       }
 
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--selected[data-profile-hero-passed="true"] .tray-handle span {
-        background: var(--cgb-navy-950) !important;
+        background: var(--cgb-tray-scrolled-grip, var(--brand-primary-dark)) !important;
       }
     }
 

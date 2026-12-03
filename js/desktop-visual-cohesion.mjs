@@ -149,8 +149,8 @@ export function installDesktopVisualCohesionStyles(documentObject = globalThis.d
       }
 
       #add-surface .add-context {
-        color: var(--cgb-navy-950, #010133) !important;
-        background: #fbfaf5 !important;
+        color: var(--cgb-desktop-add-context-text, var(--cgb-navy-950, #010133)) !important;
+        background: var(--cgb-desktop-add-context-bg, #fbfaf5) !important;
         border: 1px solid var(--cgb-neutral-200, #dfe2e6) !important;
         border-left: 4px solid var(--cgb-gold-400, #fdb515) !important;
         border-radius: 14px !important;
@@ -164,7 +164,7 @@ export function installDesktopVisualCohesionStyles(documentObject = globalThis.d
 
       #add-surface .add-context strong,
       #add-surface .add-context p {
-        color: var(--cgb-navy-950, #010133) !important;
+        color: var(--cgb-desktop-add-context-text, var(--cgb-navy-950, #010133)) !important;
       }
 
       #add-surface .add-context .add-actions {
