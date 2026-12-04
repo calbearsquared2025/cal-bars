@@ -350,6 +350,25 @@ function renderHeaderAndStats() {
   const directorySeason = siteMode(state.snapshot) === 'directory';
   document.body.dataset.siteMode = directorySeason ? 'directory' : 'football';
   document.body.dataset.directoryView = String(directory);
+  if (ACTIVE_INSTANCE_CONFIG.id === 'cal') {
+    // Keep the link with the existing Browse surfaces, not the map controls.
+    for (const container of [dom.trayPeek, document.querySelector('.tray-list__header')]) {
+      if (!container) continue;
+      let recap = container.querySelector('.season-recap-link');
+      if (!recap) {
+        recap = document.createElement('a');
+        recap.className = 'season-recap-link';
+        recap.href = '/season/2026/';
+        recap.textContent = '2026 Season in Review';
+        const arrow = document.createElement('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '→';
+        recap.append(arrow);
+        container.append(recap);
+      }
+      recap.hidden = !directory;
+    }
+  }
   if (dom.partyStat.closest('.opening-stat__item')) dom.partyStat.closest('.opening-stat__item').hidden = directory;
   const legend = document.querySelector('.map-legend');
   if (legend) legend.hidden = directory;

@@ -1067,3 +1067,38 @@
     color: var(--cgb-ink-500, #657083);
   }
 }
+
+/* Season recap belongs to the offseason Browse surface, not map chrome. */
+.season-recap-link:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  border-top: 1px solid rgba(255, 255, 255, .20);
+  color: var(--brand-secondary, #fdb515);
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.season-recap-link > span { font-size: 1rem; }
+.season-recap-link:hover { text-decoration: underline; }
+.season-recap-link:focus-visible { outline: 2px solid var(--brand-secondary, #fdb515); outline-offset: -2px; }
+
+@media (max-width: 899px) {
+  #tray-list .season-recap-link { display: none; }
+  #tray-peek .season-recap-link { margin-inline: 12px; }
+  #venue-tray:has(#tray-peek > .season-recap-link:not([hidden])) {
+    --cgb-peek-recap-extra: 44px;
+  }
+}
+@media (min-width: 900px) {
+  #tray-peek .season-recap-link { display: none; }
+  #tray-list .season-recap-link {
+    grid-column: 1 / -1;
+    order: 10;
+    min-height: 36px;
+    padding-top: 2px;
+  }
+}

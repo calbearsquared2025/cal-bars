@@ -57,6 +57,10 @@ export function renderAboutContentHtml(
     `<p>${escapeHtml(about.ownerLine)}</p>`
   ];
 
+  if (instance.id === 'cal') {
+    paragraphs.push('<p><a href="/season/2026/">2026 Season in Review</a></p>');
+  }
+
   if (variant !== 'standalone') {
     paragraphs.push(
       '<div class="about-support">',

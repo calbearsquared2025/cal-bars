@@ -12,7 +12,7 @@ function installStyles() {
         inset: auto 0 0 0 !important;
         width: 100% !important;
         max-width: none !important;
-        height: 96px !important;
+        height: calc(96px + var(--cgb-peek-recap-extra, 0px)) !important;
         margin: 0 !important;
         overflow: hidden !important;
         border-radius: var(--cgb-tray-peek-radius, 22px) var(--cgb-tray-peek-radius, 22px) 0 0 !important;
@@ -20,7 +20,7 @@ function installStyles() {
       }
 
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek:not(.tray--draggable) {
-        height: 96px !important;
+        height: calc(96px + var(--cgb-peek-recap-extra, 0px)) !important;
       }
 
       body[data-view="map"][data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--peek .tray-handle {
