@@ -1119,8 +1119,7 @@ function createLocationCard({ venue, party, fanCount, distance }, signature) {
   renderListAttendanceCount(count, {
     count: fanCount,
     game,
-    seasonCount: getVenueSeasonCount(state.snapshot, game?.season, venue.venue_id),
-    mobile: isMobileLayout()
+    seasonCount: getVenueSeasonCount(state.snapshot, game?.season, venue.venue_id)
   });
   if (!isDirectoryView(state.snapshot, state.gameId)) top.append(count);
   button.append(top);

@@ -354,8 +354,7 @@ function renderLocationCardActivity(game) {
     renderListAttendanceCount(countLine, {
       count: getFanCount(appState.snapshot, appState.gameId, venue.venue_id),
       game,
-      seasonCount,
-      mobile: window.matchMedia('(max-width: 899px)').matches
+      seasonCount
     });
 
     const compactHistory = game.game_status === 'completed'

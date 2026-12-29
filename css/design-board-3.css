@@ -136,6 +136,12 @@
   gap: 12px;
 }
 
+.location-card__top > div {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .location-card strong {
   color: var(--cgb-navy-950);
   font-family: var(--font-display);
@@ -151,16 +157,56 @@
   font-size: var(--text-xs);
 }
 
-.location-card__count {
-  flex: 0 1 170px;
+/* List reuses the Venue Profile's number-first attendance hierarchy. */
+.location-card__top > .location-card__count--profile {
+  flex: 0 0 106px;
+  width: 106px;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  justify-content: end;
+  justify-items: end;
+  column-gap: 3px;
+  row-gap: 1px;
   color: var(--cgb-navy-950);
   font-family: var(--font-condensed);
   font-size: var(--text-2xs);
   font-weight: 850;
-  line-height: 1.25;
+  letter-spacing: .01em;
+  line-height: 1.1;
   text-align: right;
   text-transform: uppercase;
 }
+
+.location-card__top > .location-card__count--profile .bear-count__number {
+  grid-column: 1 / -1;
+  font-size: clamp(1.625rem, 7vw, 1.875rem);
+  font-weight: 850;
+  line-height: 1;
+}
+
+.location-card__top > .location-card__count--profile .bear-count__label,
+.location-card__top > .location-card__count--profile .bear-count__attending {
+  font-family: var(--font-condensed);
+  font-size: var(--text-2xs);
+  font-weight: 850;
+  line-height: 1.1;
+}
+
+.location-card__top > .location-card__count--profile .bear-count__context {
+  grid-column: 1 / -1;
+  color: var(--cgb-ink-500);
+  font-family: var(--font-condensed);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.location-card__top > .location-card__count[hidden] {
+  display: none;
+}
+
 
 .location-card__party {
   color: var(--cgb-gold-600);

@@ -3,9 +3,8 @@ import {
   resolveCalBarNominationVenue
 } from './cal-bar-nomination-core.mjs';
 import { venueTagsForVenue } from './fan-experiences.mjs';
-import { renderEmptyAttendancePrompt, selectedAttendanceViewModel } from './selected-profile-renderer.mjs';
+import { renderSelectedAttendanceCount, selectedAttendanceViewModel } from './selected-profile-renderer.mjs';
 import { readRuntimeConfig } from './config.mjs';
-import { ACTIVE_INSTANCE_CONFIG } from './instance-config.mjs';
 
 const DESKTOP_QUERY = '(min-width: 900px)';
 
@@ -94,35 +93,7 @@ function syncAttendance({ detail, state, venue, documentObject }) {
 
   const view = selectedAttendanceViewModel({ state, game, venue });
   current.classList.add('bear-count');
-  current.classList.toggle('bear-count--empty', view.kind === 'empty');
-  current.setAttribute('aria-label', view.ariaLabel);
-
-  if (view.kind === 'completed') {
-    current.classList.remove('bear-count--empty');
-    current.textContent = view.primary;
-    return;
-  }
-
-  if (view.kind === 'empty') {
-    renderEmptyAttendancePrompt(current, { hero: true, documentObject });
-    return;
-  }
-
-  const numeral = documentObject.createElement('span');
-  numeral.className = 'bear-count__number';
-  numeral.textContent = String(view.number);
-  const label = documentObject.createElement('span');
-  label.className = 'bear-count__label';
-  label.textContent = (view.number === 1
-    ? ACTIVE_INSTANCE_CONFIG.identity.fanSingular
-    : ACTIVE_INSTANCE_CONFIG.identity.fanPlural).toUpperCase();
-  const attending = documentObject.createElement('span');
-  attending.className = 'bear-count__attending';
-  attending.textContent = 'ATTENDING';
-  const context = documentObject.createElement('span');
-  context.className = 'bear-count__context';
-  context.textContent = `ON ${ACTIVE_INSTANCE_CONFIG.identity.productShortName.toUpperCase()}`;
-  current.replaceChildren(numeral, label, attending, context);
+  renderSelectedAttendanceCount(current, view, { hero: true, documentObject });
 }
 
 function placeAfter(cursor, node) {

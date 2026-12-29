@@ -263,9 +263,9 @@ body[data-view="detail"] .venue-detail > .party-module {
   display: grid !important;
   gap: 5px !important;
   margin: 14px 16px 0 !important;
-  padding: 13px 14px !important;
+  padding: 8px 12px !important;
   color: var(--cgb-navy-950) !important;
-  background: var(--cgb-gold-300, #ffd15a) !important;
+  background: var(--cgb-watch-party-material) !important;
   border: 1px solid var(--cgb-gold-500) !important;
   border-radius: 14px !important;
   clip-path: none !important;
@@ -287,7 +287,7 @@ body[data-view="detail"] .venue-detail > .party-module p:not(.party-game-context
 body[data-view="detail"] .venue-detail > .party-module .party-game-context {
   color: var(--cgb-navy-950) !important;
   font-family: var(--font-condensed, var(--font-display)) !important;
-  font-size: clamp(1.62rem, 4.42vw, 2.55rem) !important;
+  font-size: clamp(1rem, 4.15vw, 1.25rem) !important;
   font-weight: 900 !important;
   line-height: 1.04 !important;
   overflow-wrap: anywhere;
@@ -680,7 +680,7 @@ body[data-view="detail"] .venue-detail > .action-row.detail-primary-actions > .d
     display: grid !important;
     gap: 5px !important;
     color: var(--cgb-navy-950) !important;
-    background: var(--cgb-gold-300, #ffd15a) !important;
+    background: var(--cgb-watch-party-material) !important;
     border: 1px solid var(--cgb-gold-500) !important;
     border-radius: 12px !important;
   }
@@ -695,7 +695,7 @@ body[data-view="detail"] .venue-detail > .action-row.detail-primary-actions > .d
   #tray-selected > #venue-detail > .party-module .party-game-context {
     color: var(--cgb-navy-950) !important;
     font-family: var(--font-condensed, var(--font-display)) !important;
-    font-size: clamp(1.4rem, 5.95vw, 1.87rem) !important;
+    font-size: clamp(1rem, 4.15vw, 1.25rem) !important;
     font-weight: 900 !important;
     line-height: 1.04 !important;
     overflow-wrap: anywhere;
@@ -755,7 +755,7 @@ body[data-view="detail"] .venue-detail > .action-row.detail-primary-actions > .d
 @media (max-width: 899px) and (orientation: portrait) {
   body[data-view="detail"] .venue-detail > .party-module {
     gap: 3px !important;
-    padding: 11px 14px !important;
+    padding: 8px 12px !important;
   }
 
   body[data-view="detail"] .detail-contribution {

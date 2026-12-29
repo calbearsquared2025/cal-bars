@@ -1095,14 +1095,6 @@ body[data-view="detail"] #app {
     padding: 14px 15px;
   }
 
-  .location-card__count {
-    color: var(--cgb-navy-900, #0b2856);
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
   .location-card__party {
     color: var(--cgb-ink-500, #657083);
     font-weight: 600;

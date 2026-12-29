@@ -109,7 +109,7 @@ function installStyles() {
         display: grid !important;
         gap: 3px !important;
         margin: 0 !important;
-        padding: 11px 13px 10px !important;
+        padding: 8px 12px 8px !important;
         color: var(--cgb-navy-950) !important;
         background: var(--cgb-watch-party-material) !important;
         border: 1px solid var(--cgb-gold-500) !important;
@@ -136,10 +136,10 @@ function installStyles() {
         line-height: 1.4 !important;
       }
 
-      /* Keep the primary matchup in the established athletic display tier. */
+      /* Keep the matchup condensed, secondary to the ticket heading. */
       body[data-command-surface="map"] #map-view > #venue-tray.venue-tray.tray--selected .selected-card > .party-module .party-game-context {
         font-family: var(--font-condensed, var(--font-display)) !important;
-        font-size: clamp(1.4rem, 5.95vw, 1.87rem) !important;
+        font-size: clamp(1rem, 4.15vw, 1.25rem) !important;
         font-weight: 900 !important;
         line-height: 1.04 !important;
         letter-spacing: 0 !important;

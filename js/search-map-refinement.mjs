@@ -3,12 +3,10 @@ import {
   NEARBY_RADIUS_MILES,
   siteMode,
   directoryContributionCopy,
-  getFanCount,
   getWatchParty,
   rankNearbyVenues,
   rankVenues
 } from './core.mjs';
-import { compactListFanCountCopy } from './fan-intent-core.mjs';
 import {
   applyDesktopReviewPreview,
   desktopReviewPreviewRequested,
@@ -166,52 +164,6 @@ function ensureDesktopAddSearchStyle() {
         text-decoration: none;
       }
 
-      #tray-list .location-card__top {
-        align-items: flex-start;
-      }
-
-      #tray-list .location-card__top > div {
-        width: 100%;
-      }
-
-      #tray-list .location-card__meta-line {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0;
-        margin-top: 1px;
-        color: var(--cgb-ink-500, #657083);
-        font-family: var(--font-ui);
-        font-size: var(--text-xs);
-        font-weight: 500;
-        line-height: 1.35;
-      }
-
-      #tray-list .location-card__meta-line > span {
-        font: inherit;
-      }
-
-      #tray-list .location-card__count {
-        flex: 0 0 auto;
-        margin: 0 !important;
-        color: var(--cgb-navy-800, #0b2856) !important;
-        font-family: var(--font-ui) !important;
-        font-size: inherit !important;
-        font-weight: 650 !important;
-        letter-spacing: 0;
-        line-height: inherit;
-        text-align: left;
-        text-transform: none;
-      }
-
-      #tray-list .location-card__meta-line > .venue-badges:not(:empty) + .location-card__count:not([hidden])::before {
-        content: "·";
-        display: inline-block;
-        margin: 0 6px;
-        color: var(--cgb-ink-500, #657083);
-        font-weight: 500;
-      }
-
       #tray-list .location-card__party {
         color: var(--cgb-ink-500, #657083) !important;
         font-family: var(--font-ui);
@@ -354,33 +306,7 @@ function syncDesktopLocationListPresentation() {
   if (!state?.snapshot) return;
 
   document.querySelectorAll('#location-list .location-card[data-venue-id]').forEach((card) => {
-    const info = card.querySelector('.location-card__top > div');
-    const count = card.querySelector('.location-card__count');
-    if (info && count) {
-      let metaLine = info.querySelector(':scope > .location-card__meta-line');
-      if (!metaLine) {
-        const locationMeta = Array.from(info.children).find((child) =>
-          child.tagName === 'SPAN' &&
-          !child.classList.contains('venue-badge') &&
-          !child.classList.contains('location-card__count'));
-        if (locationMeta) {
-          metaLine = document.createElement('div');
-          metaLine.className = 'location-card__meta-line';
-          locationMeta.insertAdjacentElement('beforebegin', metaLine);
-          metaLine.append(locationMeta, count);
-        }
-      } else if (count.parentElement !== metaLine) {
-        metaLine.append(count);
-      }
-    }
-
     const venueId = card.dataset.venueId;
-    if (count) {
-      const fanCount = getFanCount(state.snapshot, state.gameId, venueId);
-      count.textContent = compactListFanCountCopy(fanCount);
-      count.hidden = fanCount <= 0;
-    }
-
     const party = getWatchParty(state.snapshot, state.gameId, venueId);
     const host = card.querySelector('.location-card__party');
     if (party?.organizer_name && host) {

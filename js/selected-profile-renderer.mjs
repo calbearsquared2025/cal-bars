@@ -9,7 +9,7 @@ import {
 import { createIcon } from './icons.mjs';
 import { ACTIVE_INSTANCE_CONFIG } from './instance-config.mjs';
 import { formatVenueDistance } from './venue-location-presentation.mjs';
-import { listSeasonActivityCopy, venueActivityPresentation } from './venue-activity-core.mjs';
+import { getVenueSeasonCount, listSeasonActivityCopy, venueActivityPresentation } from './venue-activity-core.mjs';
 import { compactListFanCountCopy } from './fan-intent-core.mjs';
 import {
   getWatchPartiesForVenueGame,
@@ -45,6 +45,9 @@ export function selectedAttendanceViewModel({ state, game, venue } = {}) {
     return {
       kind: 'completed',
       number,
+      seasonNumber: game?.game_status === 'completed'
+        ? getVenueSeasonCount(state?.snapshot, game.season, venue?.venue_id)
+        : 0,
       ariaLabel: presentation.primary,
       primary: presentation.primary,
       secondary: presentation.secondary
@@ -88,25 +91,30 @@ export function renderSelectedAttendanceCount(count, view, {
   count.setAttribute('aria-label', pending ? `${view.ariaLabel}. Saving attendance.` : view.ariaLabel);
   count.replaceChildren();
 
-  if (view.kind === 'completed') {
+  const season = view.kind === 'completed' && view.seasonNumber > 0;
+  const number = season ? view.seasonNumber : view.number;
+  if (view.kind === 'completed' && !season) {
     count.textContent = view.primary;
   } else if (view.kind === 'empty') {
     renderEmptyAttendancePrompt(count, { hero, documentObject });
   } else {
     const numeral = documentObject.createElement('span');
     numeral.className = 'bear-count__number';
-    numeral.textContent = String(view.number);
+    numeral.textContent = String(number);
     const label = documentObject.createElement('span');
     label.className = 'bear-count__label';
-    label.textContent = (view.number === 1
+    label.textContent = (number === 1
       ? ACTIVE_INSTANCE_CONFIG.identity.fanSingular
       : ACTIVE_INSTANCE_CONFIG.identity.fanPlural).toUpperCase();
     const attending = documentObject.createElement('span');
     attending.className = 'bear-count__attending';
-    attending.textContent = 'ATTENDING';
+    attending.textContent = season ? (view.list ? 'WATCHED' : 'WATCHED HERE') : 'ATTENDING';
     const context = documentObject.createElement('span');
     context.className = 'bear-count__context';
-    context.textContent = `ON ${ACTIVE_INSTANCE_CONFIG.identity.productShortName.toUpperCase()}`;
+    const product = ACTIVE_INSTANCE_CONFIG.identity.productShortName.toUpperCase();
+    context.textContent = season
+      ? (view.list ? `THIS SEASON · ON ${product}` : 'THIS SEASON')
+      : `ON ${product}`;
     count.append(numeral, label, attending, context);
   }
 
@@ -120,12 +128,12 @@ export function renderSelectedAttendanceCount(count, view, {
 }
 
 /** Keep the List's attendance semantics in sync with the selected Venue Profile. */
-export function renderListAttendanceCount(element, { count = 0, game, seasonCount = 0, mobile = false } = {}) {
+export function renderListAttendanceCount(element, { count = 0, game, seasonCount = 0 } = {}) {
   if (!element) return element;
   const completed = game?.game_status === 'completed';
   const total = Math.max(0, Math.trunc(Number(count) || 0));
   const copy = completed ? listSeasonActivityCopy(seasonCount) : compactListFanCountCopy(total);
-  const showProfileHierarchy = mobile && !completed && total > 0;
+  const showProfileHierarchy = Boolean(copy);
   element.classList.toggle('location-card__count--profile', showProfileHierarchy);
   element.hidden = !copy;
 
@@ -136,9 +144,11 @@ export function renderListAttendanceCount(element, { count = 0, game, seasonCoun
   }
 
   return renderSelectedAttendanceCount(element, {
-    kind: 'positive',
+    kind: completed ? 'completed' : 'positive',
     number: total,
-    ariaLabel: bearCountCopy(total)
+    seasonNumber: Math.max(0, Math.trunc(Number(seasonCount) || 0)),
+    list: true,
+    ariaLabel: completed ? copy : bearCountCopy(total)
   });
 }
 
@@ -291,7 +301,7 @@ export function createSelectedVenueCard({
   heading.append(location);
 
   if (mobile && (!directory || attendance.count.textContent.trim())) {
-    if (game?.game_status === 'completed' || directory) {
+    if (directory) {
       heading.append(attendance.count);
     } else {
       // The existing account-attendance wrapper also houses CGB season activity.

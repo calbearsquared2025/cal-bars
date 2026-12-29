@@ -215,12 +215,9 @@ export function createWatchPartyModule({
   const gameSection = documentObject.createElement('div');
   gameSection.className = 'party-module__fact party-module__fact--game';
   if (game) {
-    appendSectionEyebrow(gameSection, 'Game', documentObject);
     appendText(gameSection, watchPartyTicketMatchup(game), 'party-game-context', documentObject);
   }
-  const timing = [kickoffLabel(game), arrivalLabel(party)].filter(Boolean).join(' · ');
-  appendText(gameSection, timing, 'party-module__time', documentObject);
-  if (game || timing) masthead.append(gameSection);
+  if (game) masthead.append(gameSection);
   module.append(masthead);
 
   const summary = documentObject.createElement('div');
@@ -236,6 +233,8 @@ export function createWatchPartyModule({
   hostSection.append(hosted);
 
   summary.append(hostSection);
+  const timing = [kickoffLabel(game), arrivalLabel(party)].filter(Boolean).join(' · ');
+  appendText(summary, timing, 'party-module__time', documentObject);
   module.append(summary);
 
   const details = documentObject.createElement('section');

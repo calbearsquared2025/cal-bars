@@ -547,7 +547,7 @@ body[data-view="detail"] #venue-detail .detail-contribution__action:focus-visibl
 
   html #tray-selected > #venue-detail.venue-detail > .party-module {
     margin: 16px 18px 0 !important;
-    padding: 15px 16px !important;
+    padding: 9px 12px !important;
     color: var(--cgb-navy-950) !important;
     background: var(--cgb-watch-party-material) !important;
     border: 1px solid var(--cgb-gold-500) !important;
@@ -569,7 +569,7 @@ body[data-view="detail"] #venue-detail .detail-contribution__action:focus-visibl
 
   html #tray-selected > #venue-detail.venue-detail > .party-module .party-game-context {
     font-family: var(--font-condensed, var(--font-display)) !important;
-    font-size: clamp(1.7rem, 2.72vw, 2.55rem) !important;
+    font-size: clamp(1.125rem, 1.5vw, 1.4rem) !important;
     font-weight: 900 !important;
     line-height: 1.04 !important;
     letter-spacing: 0 !important;
@@ -788,7 +788,7 @@ body[data-view="detail"] #venue-detail .detail-contribution__action:focus-visibl
     column-gap: 0 !important;
     row-gap: 4px !important;
     margin: 12px 18px 0 !important;
-    padding: 12px 14px !important;
+    padding: 9px 12px !important;
   }
 
   html #tray-selected > #venue-detail[data-profile-presentation="desktop"] > .party-module > .party-module__masthead > .party-module__title {
